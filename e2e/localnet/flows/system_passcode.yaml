@@ -1,0 +1,21 @@
+# Turning App Lock on asks the system who is there first. A simulator with no Face ID enrolled
+# asks for the device passcode, and the Simulator takes any. The prompt is drawn by the system,
+# outside the hierarchy Maestro reads, so it is known by what it holds back: NEXT, the screen
+# that follows it, not coming.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+      visible:
+          id: ${NEXT}
+      timeout: ${SYSTEM_ALERT_WAIT_MS}
+      optional: true
+- runFlow:
+      when:
+          notVisible:
+              id: ${NEXT}
+      commands:
+          # The prompt's one field, under its title.
+          - tapOn:
+                point: '50%,30%'
+          - inputText: '1234'
+          - pressKey: Enter

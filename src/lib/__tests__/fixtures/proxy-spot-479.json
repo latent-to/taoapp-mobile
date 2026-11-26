@@ -1,0 +1,307 @@
+{
+    "note": "Live Testnet spec 479 (genesis checked), captured 2026-10-15 from the relay.md testnet account. Each step: the exact call bytes as found in the block, the signer, every ProxyExecuted result (inner first) and who TransactionFeePaid charged; a pool refusal instead of a block when there is none. Never edited by hand.",
+    "genesis": "0x8f9cf856bf558a14440e75569c9e58594757048d7b3a84b5d25f6bd978263105",
+    "spec": 479,
+    "capturedAt": "2026-10-15T06:24:55.376Z",
+    "accounts": {
+        "A": "5Dcdnzwe316d2tnReWmta1PuiQMeyDJUvrRYnZoMCVtNUbr6",
+        "D1": "5CFg7HpoQBCmbCpRk6eDUq3Lsf1DjHM5ZQJbkV3tFjCKsRJx",
+        "D2": "5CUYM4K5JchN7DJ4FC83hgSve1yg643iF6FUY85PBZqhAEjV",
+        "B": "5GCeARtNq2FMws8DrUtYSoCtSZcaQL4YiQA7Cy4rZwLtakuq",
+        "C": "5Ei3hBKyvouSHwzrDsNEWGEkubGEhQoxGS2CoofAGeJLPo94",
+        "R": "5FnLXCvYYCmiKjp5ZTuP44K3dWWf6nFGZGupb2PfmYfHhxej",
+        "D": "5FhjsQYAZ3dWU7wu4UTVSS7VQE64tFwt3cMj6wzAFNpQQKVp",
+        "D5": "5GEuooyAxvcFjQeu8Wq4MJzsJ1Wy4GwCHu5y3g8T6dazq8v9",
+        "E": "5GWyjcb5BsWdmT2hPL8HW75JjCGFFbSuCZZXNBLtd73EHiRj",
+        "F": "5E7YLHdDxwN9e8q1Q44cW78tSaEmmUa91tb7Mx2GfxTKBkA7"
+    },
+    "scenarios": [
+        {
+            "name": "1-staking-filters-batch",
+            "expectation": "proxy(A, Staking, batch_all([remark])) -> ProxyExecuted Err CallFiltered",
+            "steps": [
+                {
+                    "label": "A add_proxy(D1, Staking, 0)",
+                    "signer": "A",
+                    "callHex": "0x100100085dd0c55e332855af0bbf53756488ee7adc1c7be4bdae4126a097762c6d065d0800000000",
+                    "block": 8225274,
+                    "extIndex": 6,
+                    "proxyExecuted": [],
+                    "feePaidBy": "5Dcdnzwe316d2tnReWmta1PuiQMeyDJUvrRYnZoMCVtNUbr6",
+                    "tip": 0
+                },
+                {
+                    "label": "D1 proxy(A, Staking, utility.batch_all([system.remark]))",
+                    "signer": "D1",
+                    "callHex": "0x10000044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f82601080b020400003474317333207331206261746368",
+                    "block": 8225277,
+                    "extIndex": 6,
+                    "proxyExecuted": [
+                        {
+                            "module": {
+                                "index": 0,
+                                "error": "0x05000000"
+                            }
+                        }
+                    ],
+                    "feePaidBy": "5CFg7HpoQBCmbCpRk6eDUq3Lsf1DjHM5ZQJbkV3tFjCKsRJx",
+                    "tip": 0
+                }
+            ]
+        },
+        {
+            "name": "2-small-transfer-limit",
+            "expectation": "transfer_keep_alive 499_999_999 Ok; 500_000_000 Err CallFiltered",
+            "steps": [
+                {
+                    "label": "A add_proxy(D2, SmallTransfer, 0)",
+                    "signer": "A",
+                    "callHex": "0x100100122ddfd8c0b5d910521fe682f463d5adbdb4b9b3a48dd43d931c6dfa91755c2b0b00000000",
+                    "block": 8225280,
+                    "extIndex": 6,
+                    "proxyExecuted": [],
+                    "feePaidBy": "5Dcdnzwe316d2tnReWmta1PuiQMeyDJUvrRYnZoMCVtNUbr6",
+                    "tip": 0
+                },
+                {
+                    "label": "D2 proxy(A, SmallTransfer, transfer_keep_alive(D2, 499_999_999))",
+                    "signer": "D2",
+                    "callHex": "0x10000044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826010b050300122ddfd8c0b5d910521fe682f463d5adbdb4b9b3a48dd43d931c6dfa91755c2bfe933577",
+                    "block": 8225283,
+                    "extIndex": 6,
+                    "proxyExecuted": ["ok"],
+                    "feePaidBy": "5CUYM4K5JchN7DJ4FC83hgSve1yg643iF6FUY85PBZqhAEjV",
+                    "tip": 0
+                },
+                {
+                    "label": "D2 proxy(A, SmallTransfer, transfer_keep_alive(D2, 500_000_000))",
+                    "signer": "D2",
+                    "callHex": "0x10000044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826010b050300122ddfd8c0b5d910521fe682f463d5adbdb4b9b3a48dd43d931c6dfa91755c2b02943577",
+                    "block": 8225286,
+                    "extIndex": 7,
+                    "proxyExecuted": [
+                        {
+                            "module": {
+                                "index": 0,
+                                "error": "0x05000000"
+                            }
+                        }
+                    ],
+                    "feePaidBy": "5CUYM4K5JchN7DJ4FC83hgSve1yg643iF6FUY85PBZqhAEjV",
+                    "tip": 0
+                }
+            ]
+        },
+        {
+            "name": "3-nested-chain",
+            "expectation": "C: proxy(B,NonCritical,proxy(A,NonTransfer,remark)) Ok; with transfer -> CallFiltered (where?)",
+            "steps": [
+                {
+                    "label": "A add_proxy(B, NonTransfer, 0)",
+                    "signer": "A",
+                    "callHex": "0x100100b6fe767345cd81f9dce62c0da8033e193c7e8ea4c90c62198082a882901af57a0300000000",
+                    "block": 8225289,
+                    "extIndex": 6,
+                    "proxyExecuted": [],
+                    "feePaidBy": "5Dcdnzwe316d2tnReWmta1PuiQMeyDJUvrRYnZoMCVtNUbr6",
+                    "tip": 0
+                },
+                {
+                    "label": "B add_proxy(C, NonCritical, 0)",
+                    "signer": "B",
+                    "callHex": "0x10010074f35273ce1f0b4a13cedf9619a520513a3454fcf0762e54319345cade34631b0200000000",
+                    "block": 8225292,
+                    "extIndex": 6,
+                    "proxyExecuted": [],
+                    "feePaidBy": "5GCeARtNq2FMws8DrUtYSoCtSZcaQL4YiQA7Cy4rZwLtakuq",
+                    "tip": 0
+                },
+                {
+                    "label": "C proxy(B, NonCritical, proxy(A, NonTransfer, system.remark))",
+                    "signer": "C",
+                    "callHex": "0x100000b6fe767345cd81f9dce62c0da8033e193c7e8ea4c90c62198082a882901af57a010210000044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826010300003874317333207333206e6573746564",
+                    "block": 8225295,
+                    "extIndex": 5,
+                    "proxyExecuted": ["ok", "ok"],
+                    "feePaidBy": "5Ei3hBKyvouSHwzrDsNEWGEkubGEhQoxGS2CoofAGeJLPo94",
+                    "tip": 0
+                },
+                {
+                    "label": "C proxy(B, NonCritical, proxy(A, NonTransfer, transfer_keep_alive(C, 1000)))",
+                    "signer": "C",
+                    "callHex": "0x100000b6fe767345cd81f9dce62c0da8033e193c7e8ea4c90c62198082a882901af57a010210000044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826010305030074f35273ce1f0b4a13cedf9619a520513a3454fcf0762e54319345cade34631ba10f",
+                    "block": 8225298,
+                    "extIndex": 6,
+                    "proxyExecuted": [
+                        {
+                            "module": {
+                                "index": 0,
+                                "error": "0x05000000"
+                            }
+                        },
+                        "ok"
+                    ],
+                    "feePaidBy": "5Ei3hBKyvouSHwzrDsNEWGEkubGEhQoxGS2CoofAGeJLPo94",
+                    "tip": 0
+                }
+            ]
+        },
+        {
+            "name": "4-announce-bypass",
+            "expectation": "D (NonTransfer on R) announces via R, then proxy_announced(R, A, Transfer, transfer) moves A funds to D",
+            "steps": [
+                {
+                    "label": "A add_proxy(R, Transfer, 0)",
+                    "signer": "A",
+                    "callHex": "0x100100a4752f79c2de8b139acdee93b47db3ab8d4792286637a052a868294b0731fa310a00000000",
+                    "block": 8225301,
+                    "extIndex": 6,
+                    "proxyExecuted": [],
+                    "feePaidBy": "5Dcdnzwe316d2tnReWmta1PuiQMeyDJUvrRYnZoMCVtNUbr6",
+                    "tip": 0
+                },
+                {
+                    "label": "R add_proxy(D, NonTransfer, 0)",
+                    "signer": "R",
+                    "callHex": "0x100100a0f38e456c8295987d48bd590b52e02e6cbc7bc411df0d117ec6a0f575f9f4150300000000",
+                    "block": 8225304,
+                    "extIndex": 6,
+                    "proxyExecuted": [],
+                    "feePaidBy": "5FnLXCvYYCmiKjp5ZTuP44K3dWWf6nFGZGupb2PfmYfHhxej",
+                    "tip": 0
+                },
+                {
+                    "label": "D proxy(R, NonTransfer, proxy.announce(A, hash(transfer_keep_alive(D, 1000))))",
+                    "signer": "D",
+                    "callHex": "0x100000a4752f79c2de8b139acdee93b47db3ab8d4792286637a052a868294b0731fa31010310060044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f8263eb1eb0a9389e9b35658b8515c72d8277cdf34a4a0d140ba1933a1846256e6e1",
+                    "block": 8225307,
+                    "extIndex": 6,
+                    "proxyExecuted": ["ok"],
+                    "feePaidBy": "5FhjsQYAZ3dWU7wu4UTVSS7VQE64tFwt3cMj6wzAFNpQQKVp",
+                    "tip": 0
+                },
+                {
+                    "label": "D proxy_announced(R, A, Transfer, transfer_keep_alive(D, 1000))",
+                    "signer": "D",
+                    "callHex": "0x100900a4752f79c2de8b139acdee93b47db3ab8d4792286637a052a868294b0731fa310044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826010a050300a0f38e456c8295987d48bd590b52e02e6cbc7bc411df0d117ec6a0f575f9f415a10f",
+                    "block": 8225310,
+                    "extIndex": 5,
+                    "proxyExecuted": ["ok"],
+                    "feePaidBy": "5FhjsQYAZ3dWU7wu4UTVSS7VQE64tFwt3cMj6wzAFNpQQKVp",
+                    "tip": 0
+                }
+            ]
+        },
+        {
+            "name": "5-real-pays-fee",
+            "expectation": "proxy(A,NonCritical,remark) by D5 -> fee paid by A tip 0; batch_all([proxy(...)]) -> fee paid by D5",
+            "steps": [
+                {
+                    "label": "A add_proxy(D5, NonCritical, 0)",
+                    "signer": "A",
+                    "callHex": "0x100100b8b99e1927c878bb03d0d0894491211180b02dd6a8d573d36bcabcbcd2579f6a0200000000",
+                    "block": 8225313,
+                    "extIndex": 6,
+                    "proxyExecuted": [],
+                    "feePaidBy": "5Dcdnzwe316d2tnReWmta1PuiQMeyDJUvrRYnZoMCVtNUbr6",
+                    "tip": 0
+                },
+                {
+                    "label": "A set_real_pays_fee(D5, true)",
+                    "signer": "A",
+                    "callHex": "0x100b00b8b99e1927c878bb03d0d0894491211180b02dd6a8d573d36bcabcbcd2579f6a01",
+                    "block": 8225316,
+                    "extIndex": 6,
+                    "proxyExecuted": [],
+                    "feePaidBy": "5Dcdnzwe316d2tnReWmta1PuiQMeyDJUvrRYnZoMCVtNUbr6",
+                    "tip": 0
+                },
+                {
+                    "label": "D5 proxy(A, NonCritical, system.remark)",
+                    "signer": "D5",
+                    "callHex": "0x10000044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f82601020000387431733320733520646972656374",
+                    "block": 8225319,
+                    "extIndex": 7,
+                    "proxyExecuted": ["ok"],
+                    "feePaidBy": "5Dcdnzwe316d2tnReWmta1PuiQMeyDJUvrRYnZoMCVtNUbr6",
+                    "tip": 0
+                },
+                {
+                    "label": "D5 utility.batch_all([proxy(A, NonCritical, system.remark)])",
+                    "signer": "D5",
+                    "callHex": "0x0b020410000044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826010200003474317333207335206261746368",
+                    "block": 8225322,
+                    "extIndex": 7,
+                    "proxyExecuted": ["ok"],
+                    "feePaidBy": "5GEuooyAxvcFjQeu8Wq4MJzsJ1Wy4GwCHu5y3g8T6dazq8v9",
+                    "tip": 0
+                },
+                {
+                    "label": "A set_real_pays_fee(D5, false)",
+                    "signer": "A",
+                    "callHex": "0x100b00b8b99e1927c878bb03d0d0894491211180b02dd6a8d573d36bcabcbcd2579f6a00",
+                    "block": 8225325,
+                    "extIndex": 6,
+                    "proxyExecuted": [],
+                    "feePaidBy": "5Dcdnzwe316d2tnReWmta1PuiQMeyDJUvrRYnZoMCVtNUbr6",
+                    "tip": 0
+                }
+            ]
+        },
+        {
+            "name": "6-drained-real",
+            "expectation": "E drained to ED with consent for F: proxy(E,...) -> pool 1010; batch_all([proxy(E, set_real_pays_fee(F,false))]) -> Ok paid by F",
+            "steps": [
+                {
+                    "label": "E add_proxy(F, NonCritical, 0)",
+                    "signer": "E",
+                    "callHex": "0x1001005aa224a20fc29e9bf2359bc816a1bf1b618659e7089b51f5da690c1dee6a5c180200000000",
+                    "block": 8225328,
+                    "extIndex": 6,
+                    "proxyExecuted": [],
+                    "feePaidBy": "5GWyjcb5BsWdmT2hPL8HW75JjCGFFbSuCZZXNBLtd73EHiRj",
+                    "tip": 0
+                },
+                {
+                    "label": "E set_real_pays_fee(F, true)",
+                    "signer": "E",
+                    "callHex": "0x100b005aa224a20fc29e9bf2359bc816a1bf1b618659e7089b51f5da690c1dee6a5c1801",
+                    "block": 8225331,
+                    "extIndex": 5,
+                    "proxyExecuted": [],
+                    "feePaidBy": "5GWyjcb5BsWdmT2hPL8HW75JjCGFFbSuCZZXNBLtd73EHiRj",
+                    "tip": 0
+                },
+                {
+                    "label": "E transfer_all(A, keep_alive=true)",
+                    "signer": "E",
+                    "callHex": "0x05040044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f82601",
+                    "block": 8225334,
+                    "extIndex": 7,
+                    "proxyExecuted": [],
+                    "feePaidBy": "5GWyjcb5BsWdmT2hPL8HW75JjCGFFbSuCZZXNBLtd73EHiRj",
+                    "tip": 0
+                },
+                {
+                    "label": "F proxy(E, NonCritical, system.remark)",
+                    "signer": "F",
+                    "callHex": "0x100000c4fac4048587dea49dfd73fc76c76262fe30ca02e71e85406db923c14ace0c5d010200003c7431733320733620647261696e6564",
+                    "poolRefusal": {
+                        "code": 1010,
+                        "message": "1010: Invalid Transaction: Inability to pay some fees , e.g. account balance too low"
+                    }
+                },
+                {
+                    "label": "F utility.batch_all([proxy(E, NonCritical, proxy.set_real_pays_fee(F, false))])",
+                    "signer": "F",
+                    "callHex": "0x0b0204100000c4fac4048587dea49dfd73fc76c76262fe30ca02e71e85406db923c14ace0c5d0102100b005aa224a20fc29e9bf2359bc816a1bf1b618659e7089b51f5da690c1dee6a5c1800",
+                    "block": 8225337,
+                    "extIndex": 6,
+                    "proxyExecuted": ["ok"],
+                    "feePaidBy": "5E7YLHdDxwN9e8q1Q44cW78tSaEmmUa91tb7Mx2GfxTKBkA7",
+                    "tip": 0
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+# More → Developers, from wherever the app stands. A second tap on the tab in use returns
+# its stack to the hub, so the door is there to tap.
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          notVisible:
+              id: DeveloperTitle
+      commands:
+          - tapOn:
+                id: MoreTab
+          - tapOn:
+                id: MoreTab
+          - scrollUntilVisible:
+                element:
+                    id: developer-door
+                direction: DOWN
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - tapOn:
+                id: developer-door
+- extendedWaitUntil:
+      visible:
+          id: DeveloperTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

@@ -1,0 +1,18 @@
+# A relation added from Add account ends on the account's own page; back from it is the wallet.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+      visible:
+          id: AccountDetailsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- waitForAnimationToEnd:
+      timeout: 2000
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: AccountDetailsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      visible:
+          id: account-header-row
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

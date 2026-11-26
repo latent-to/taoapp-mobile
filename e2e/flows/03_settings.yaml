@@ -1,0 +1,132 @@
+# Test: someone switches what amounts are shown in, from the list and back from Settings, and finds how
+# swaps are sent at either control level. Settings say the arrangement as chosen.
+#
+# Runs against Finney's backend, where a dollar price exists.
+
+appId: ${APP_ID}
+---
+- clearState
+- launchApp
+- runFlow: ../helpers/app_ready.yaml
+
+# A clean phone reads dollars. The list's button offers the way to the other unit, and the rows follow.
+- tapOn:
+      id: SubnetsTab
+- extendedWaitUntil:
+      visible:
+          id: currency-toggle-button
+          text: 'Switch to TAO display'
+      timeout: 30000
+- extendedWaitUntil:
+      visible:
+          id: subnet-row-0
+          text: '.*\$.*'
+      timeout: 30000
+- tapOn:
+      id: currency-toggle-button
+- extendedWaitUntil:
+      visible:
+          id: currency-toggle-button
+          text: 'Switch to US Dollar display'
+      timeout: 5000
+- extendedWaitUntil:
+      notVisible:
+          id: subnet-row-0
+          text: '.*\$.*'
+      timeout: 5000
+
+# Settings say the same thing, and choosing there reaches the list.
+- tapOn:
+      id: MoreTab
+- extendedWaitUntil:
+      visible:
+          id: settings-door
+      timeout: 10000
+- tapOn:
+      id: settings-door
+- extendedWaitUntil:
+      visible:
+          id: SettingsTitle
+      timeout: 10000
+- scrollUntilVisible:
+      element:
+          id: currency-display-toggle
+- tapOn:
+      id: currency-display-toggle
+- extendedWaitUntil:
+      visible:
+          id: currency-option-TAO
+          selected: true
+      timeout: 5000
+- tapOn:
+      id: currency-option-USD
+- tapOn:
+      id: SubnetsTab
+- extendedWaitUntil:
+      visible:
+          id: currency-toggle-button
+          text: 'Switch to TAO display'
+      timeout: 5000
+- assertVisible:
+      id: subnet-row-0
+      text: '.*\$.*'
+
+# Simple controls reach the shield too. The door says it is on, and off once it is off.
+- tapOn:
+      id: MoreTab
+- extendedWaitUntil:
+      visible:
+          id: SettingsTitle
+      timeout: 10000
+- scrollUntilVisible:
+      element:
+          id: mev-shield-door
+- assertVisible:
+      id: mev-shield-door
+      text: 'MEV Shield, On · TAOApp relay.*'
+- tapOn:
+      id: mev-shield-door
+- extendedWaitUntil:
+      visible:
+          id: mev-shield-toggle
+      timeout: 5000
+- tapOn:
+      id: mev-shield-toggle
+- tapOn: Back
+- extendedWaitUntil:
+      visible:
+          id: mev-shield-door
+          text: 'MEV Shield, Off.*'
+      timeout: 5000
+
+# Advanced controls on: the same door, the same choice, still as it was left.
+- scrollUntilVisible:
+      direction: UP
+      element:
+          id: advanced-controls-door
+- tapOn:
+      id: advanced-controls-door
+- extendedWaitUntil:
+      visible:
+          id: advanced-controls-toggle
+      timeout: 5000
+- tapOn:
+      id: advanced-controls-toggle
+- tapOn: Back
+- extendedWaitUntil:
+      visible:
+          id: advanced-controls-door
+          text: 'Advanced controls, On.*'
+      timeout: 5000
+- scrollUntilVisible:
+      element:
+          id: mev-shield-door
+- assertVisible:
+      id: mev-shield-door
+      text: 'MEV Shield, Off.*'
+- tapOn:
+      id: mev-shield-door
+- extendedWaitUntil:
+      visible:
+          id: mev-shield-toggle
+      timeout: 5000

@@ -1,0 +1,7 @@
+# On Send: more than one way to sign, so a route is chosen or changed before the slide.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+      visible:
+          id: send-route-(face|pen)
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

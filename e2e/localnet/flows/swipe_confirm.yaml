@@ -1,0 +1,32 @@
+appId: ${APP_ID}
+---
+# The track owns the Pan gesture. Start inside its left thumb using the existing track id;
+# the point is relative to that element, never to the screen. No extra thumb testID is needed.
+- extendedWaitUntil:
+      visible:
+          id: ${SLIDER}
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- swipe:
+      from:
+          id: ${SLIDER}
+          point: '5%,50%'
+      direction: RIGHT
+      duration: 700
+- runFlow: signing_auth.yaml
+# On a loaded emulator the app's UI thread is never idle and a quick slide can go unseen: the
+# thumb springs back and nothing is signed. A person slides again; so does the flow, only while
+# the slider still stands enabled (a slide that took leaves it disabled or gone, never twice).
+- runFlow:
+      when:
+          visible:
+              id: ${SLIDER}
+              enabled: true
+      commands:
+          - swipe:
+                from:
+                    id: ${SLIDER}
+                    point: '5%,50%'
+                direction: RIGHT
+                duration: 700
+          - runFlow: signing_auth.yaml

@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          true: ${typeof ON_WALLET === 'undefined'}
+      file: return_to_wallet.yaml
+- tapOn:
+      id: account-header-row
+- scrollUntilVisible:
+      element:
+          id: account-sheet-row-${ADDRESS}
+      direction: DOWN
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- assertVisible:
+      id: account-sheet-row-${ADDRESS}
+      text: ${LABEL_PATTERN}
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible:
+          id: account-sheet
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

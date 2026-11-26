@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+---
+# Custom nodes may not offer shield controls. If offered, off is mandatory.
+- runFlow:
+      when:
+          visible:
+              id: swap-mev-shield-toggle
+      commands:
+          - runFlow:
+                file: set_checked.yaml
+                env:
+                    ID: swap-mev-shield-toggle
+                    TAP_ID: swap-mev-shield-toggle
+                    CHECKED: 'false'
+                    IOS_CHECKED: '.*\b(checked|[Oo]n|1)\b.*'
+                    IOS_UNCHECKED: '.*\b(unchecked|[Oo]ff|0)\b.*'

@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+# The product owns a NumericKeypad; no OS keyboard or floating-point amount conversion.
+- evalScript: ${output.amountDigit = 0}
+- repeat:
+      while:
+          true: ${output.amountDigit < AMOUNT.length}
+      commands:
+          - tapOn:
+                id: "${KEYPAD + '-key-' + (AMOUNT.charAt(output.amountDigit) === '.' ? 'point' : AMOUNT.charAt(output.amountDigit))}"
+          - evalScript: ${output.amountDigit = output.amountDigit + 1}

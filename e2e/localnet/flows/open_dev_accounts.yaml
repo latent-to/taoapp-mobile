@@ -1,0 +1,16 @@
+# Developers → Dev accounts: the row is drawn once the app has verified that the chain it is
+# on is not Finney's, and opens the page of their own.
+appId: ${APP_ID}
+---
+- runFlow: open_developer.yaml
+- scrollUntilVisible:
+      element:
+          id: dev-accounts-door
+      direction: DOWN
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: dev-accounts-door
+- extendedWaitUntil:
+      visible:
+          id: DevAccountsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+---
+- runFlow:
+      file: expect_pending_count.yaml
+      env:
+          COUNT: '1'
+- runFlow: open_pending_item.yaml
+# The signer's line itself, not the same words anywhere on the page.
+- assertVisible:
+      id: pending-as-.*
+      text: ${'As ' + REAL_LABEL}
+- tapOn:
+      id: pending-action-reject
+- runFlow:
+      file: choose_step_route.yaml
+      env:
+          HOST: pending
+- assertVisible:
+      id: pending-sign
+# Native direct review names the cost Network fee; the action fixes Alice and chain proves who paid.
+- assertVisible: Network fee
+- runFlow:
+      file: swipe_confirm.yaml
+      env:
+          SLIDER: pending-sign
+# The list is in the tree under the item: the item leaving is the proof.
+- extendedWaitUntil:
+      notVisible:
+          id: PendingItemTitle
+      timeout: ${RESULT_TIMEOUT_MS}
+- runFlow: toast_gone.yaml

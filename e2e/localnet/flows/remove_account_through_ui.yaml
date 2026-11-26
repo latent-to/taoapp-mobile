@@ -1,0 +1,35 @@
+appId: ${APP_ID}
+---
+- tapOn:
+      id: account-header-row
+- tapOn:
+      id: account-sheet-manage
+- extendedWaitUntil:
+      visible:
+          id: AccountsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- scrollUntilVisible:
+      element:
+          id: 'account-row-.*'
+          text: ${LABEL_PATTERN}
+      direction: DOWN
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: 'account-row-.*'
+      text: ${LABEL_PATTERN}
+- tapOn:
+      id: account-action-remove
+- tapOn:
+      id: account-action-remove-confirm
+- extendedWaitUntil:
+      notVisible:
+          id: 'account-row-.*'
+          text: ${LABEL_PATTERN}
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn: Back
+- tapOn:
+      id: WalletTab
+- extendedWaitUntil:
+      visible:
+          id: account-header-row
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

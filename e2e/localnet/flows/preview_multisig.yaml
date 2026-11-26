@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+---
+# The stepper speaks its value: iOS gives Maestro the value alone ("2 of 3"), Android the label
+# before it ("Approvals needed, 2 of 3").
+- assertVisible:
+      id: multisig-threshold
+      text: >-
+          ${'(Approvals needed, )?2 of ' + (typeof SIGNATORY_COUNT === 'undefined' ? '3' : SIGNATORY_COUNT)}
+- tapOn:
+      id: multisig-label
+- inputText: ${LABEL}
+- assertVisible:
+      id: multisig-label
+      text: ${LABEL}
+# The keyboard stands over the copy button. A static label takes the tap and dismisses it; the
+# Signatories label has scrolled away by now, and this one stands only from two signatories.
+- retry:
+      maxRetries: 4
+      commands:
+          - tapOn: Approvals needed
+          # A key of the keyboard: the space bar has no such text.
+          - extendedWaitUntil:
+                notVisible: 'q'
+                timeout: 1500
+- tapOn:
+      id: address-card-copy
+- runFlow: clipboard_overlay_gone.yaml

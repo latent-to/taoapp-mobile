@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+---
+# With the item open.
+# Before maturity mobile omits Execute entirely, rather than disabling a button.
+- runFlow:
+      when:
+          true: ${ENABLED === 'false'}
+      commands:
+          - assertNotVisible:
+                id: pending-action-execute-announcement
+- runFlow:
+      when:
+          true: ${ENABLED === 'true'}
+      commands:
+          - assertVisible:
+                id: pending-action-execute-announcement
+                enabled: true

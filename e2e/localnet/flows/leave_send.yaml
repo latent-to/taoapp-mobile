@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: SendTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      visible:
+          id: wallet-send-button
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

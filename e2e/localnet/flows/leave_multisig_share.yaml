@@ -1,0 +1,9 @@
+# Share setup stands over the account's page, that over Manage accounts, and that over More.
+appId: ${APP_ID}
+---
+- tapOn: Back
+- extendedWaitUntil:
+      visible:
+          id: AccountDetailsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow: leave_account_details.yaml

@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+---
+# The import ended on the multisig's own page; back from it is the wallet.
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: AccountDetailsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

@@ -1,0 +1,179 @@
+# Test: someone opens the app on a clean phone, passes Welcome, looks around every tab, chooses where
+# it opens, adds an address to look at, and sees both the choice and Auto decide where the app opens.
+#
+# Runs against Finney's backend: the price and the subnet list are real data.
+
+appId: ${APP_ID}
+---
+- clearState
+- launchApp
+
+# A clean phone opens on Welcome, and once only: its button leaves for the tabs.
+- extendedWaitUntil:
+      visible:
+          id: welcome-continue
+      timeout: 30000
+- extendedWaitUntil:
+      notVisible:
+          id: launch-reveal
+      timeout: 30000
+- tapOn:
+      id: welcome-continue
+- extendedWaitUntil:
+      notVisible:
+          id: welcome-continue
+      timeout: 30000
+
+# Auto with no accounts opens on the market. A tile says its figure once that has landed.
+- extendedWaitUntil:
+      visible:
+          id: TAOPrice
+          text: 'TAO / USD, \$.*'
+      timeout: 30000
+- extendedWaitUntil:
+      visible:
+          id: FearGreedIndex
+          text: 'Fear & Greed Index, .*'
+      timeout: 30000
+
+# The price opens its sheet, and a swipe down takes it away. The page's own tile spells the name with
+# spaces, so this text is the sheet's title.
+- tapOn:
+      id: TAOPrice
+- extendedWaitUntil:
+      visible: 'TAO/USD'
+      timeout: 5000
+- waitForAnimationToEnd:
+      timeout: 2000
+- swipe:
+      start: 50%, 20%
+      end: 50%, 90%
+- extendedWaitUntil:
+      notVisible: 'TAO/USD'
+      timeout: 5000
+
+# Every tab opens its own page, and the market comes back.
+- tapOn:
+      id: SubnetsTab
+- extendedWaitUntil:
+      visible:
+          id: subnet-row-0
+      timeout: 30000
+- tapOn:
+      id: SwapTab
+- extendedWaitUntil:
+      visible:
+          id: swap-side-pill-source
+      timeout: 10000
+- tapOn:
+      id: MetricsTab
+- extendedWaitUntil:
+      notVisible:
+          id: swap-side-pill-source
+      timeout: 5000
+- assertVisible:
+      id: TAOPrice
+- tapOn:
+      id: MoreTab
+- extendedWaitUntil:
+      visible:
+          id: MoreTitle
+      timeout: 10000
+
+# Through More to Settings, and the start page: Swap is one of the places it can open, Subnets the one
+# chosen.
+- tapOn:
+      id: settings-door
+- extendedWaitUntil:
+      visible:
+          id: SettingsTitle
+      timeout: 10000
+- scrollUntilVisible:
+      element:
+          id: default-page-dropdown
+- tapOn:
+      id: default-page-dropdown
+- extendedWaitUntil:
+      visible:
+          id: default-page-option-subnets
+      timeout: 5000
+- waitForAnimationToEnd:
+      timeout: 2000
+- assertVisible:
+      id: default-page-option-swap
+- tapOn:
+      id: default-page-option-subnets
+
+# Back walks home: the page goes, its row says the choice, and Settings goes.
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: default-page-option-subnets
+      timeout: 5000
+- assertVisible: 'Start page, Subnets'
+- waitForAnimationToEnd:
+      timeout: 2000
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: SettingsTitle
+      timeout: 5000
+
+# An account now exists, and a relaunch proves the choice was kept and wins over it.
+- runFlow: ../helpers/add_watch_account.yaml
+- runFlow: ../helpers/reopen_app.yaml
+- extendedWaitUntil:
+      visible:
+          id: subnet-row-0
+      timeout: 30000
+
+# Back to Auto: with an account, the wallet.
+- tapOn:
+      id: MoreTab
+- extendedWaitUntil:
+      visible:
+          id: settings-door
+      timeout: 10000
+- tapOn:
+      id: settings-door
+- extendedWaitUntil:
+      visible:
+          id: SettingsTitle
+      timeout: 10000
+- scrollUntilVisible:
+      element:
+          id: default-page-dropdown
+- tapOn:
+      id: default-page-dropdown
+- extendedWaitUntil:
+      visible:
+          id: default-page-option-auto
+      timeout: 5000
+- waitForAnimationToEnd:
+      timeout: 2000
+- tapOn:
+      id: default-page-option-auto
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: default-page-option-auto
+      timeout: 5000
+- assertVisible: 'Start page, Auto'
+
+# A tab keeps its place when left; a tap on the tab it is already on goes home.
+- waitForAnimationToEnd:
+      timeout: 2000
+- tapOn:
+      id: MoreTab
+- extendedWaitUntil:
+      notVisible:
+          id: SettingsTitle
+      timeout: 5000
+- assertVisible:
+      id: settings-door
+
+- runFlow: ../helpers/reopen_app.yaml
+- extendedWaitUntil:
+      visible:
+          id: wallet-send-button
+      timeout: 120000

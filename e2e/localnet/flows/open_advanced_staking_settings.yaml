@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+---
+- tapOn:
+      id: swap-tab-advanced-gear
+- extendedWaitUntil:
+      visible:
+          id: swap-usd-toggle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

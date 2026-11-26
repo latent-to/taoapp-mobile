@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+---
+# The watched account has no own key: exactly Alice and Charlie can sign through its proxies.
+- runFlow:
+      file: open_route_chooser.yaml
+      env:
+          HOST: swap
+- assertNotVisible:
+      id: 'swap-route-choice-row-chain-[0-9]+'
+      text: ${'^' + REAL_LABEL + ', with its own key[.].*'}
+- assertVisible:
+      id: 'swap-route-choice-row-chain-[0-9]+'
+      index: 0
+      enabled: true
+- assertVisible:
+      id: 'swap-route-choice-row-chain-[0-9]+'
+      index: 1
+      enabled: true
+- assertNotVisible:
+      id: 'swap-route-choice-row-chain-[0-9]+'
+      index: 2
+- assertVisible:
+      id: 'swap-route-choice-row-chain-[0-9]+'
+      text: ${'^' + REAL_LABEL + ', (.+, )?through Alice, ((?!, through ).)*[.].*'}
+      enabled: true
+- assertVisible:
+      id: 'swap-route-choice-row-chain-[0-9]+'
+      text: ${'^' + REAL_LABEL + ', (.+, )?through Charlie, ((?!, through ).)*[.].*'}
+      enabled: true
+- tapOn:
+      id: sheet-close

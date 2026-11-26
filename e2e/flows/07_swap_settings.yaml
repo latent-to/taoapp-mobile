@@ -1,0 +1,213 @@
+# Test: someone watching an address opens the Swap tab's gear at both control levels and prices one
+# trade. What the gear offers follows the route and the level, and a trade lives as long as the visit.
+#
+# Runs against Finney's backend, where SN64 is called Chutes. A watch account is enough to price a trade
+# and never signs one.
+
+appId: ${APP_ID}
+---
+- clearState
+- launchApp
+- runFlow: ../helpers/app_ready.yaml
+- runFlow: ../helpers/add_watch_account.yaml
+
+# A first look at an account loads it in full, which has taken over a minute.
+- tapOn:
+      id: SwapTab
+- extendedWaitUntil:
+      visible:
+          id: swap-side-pill-dest
+          text: '.*Root.*'
+          enabled: true
+      timeout: 120000
+
+# Simple, into Root: no pool, so currency but no guard. The trade below is read in TAO.
+- tapOn:
+      id: swap-tab-advanced-gear
+- extendedWaitUntil:
+      visible:
+          id: swap-currency-TAO
+          enabled: true
+      timeout: 10000
+- assertNotVisible:
+      id: swap-slippage-slider
+- tapOn:
+      id: swap-currency-TAO
+- extendedWaitUntil:
+      visible:
+          id: swap-currency-TAO
+          selected: true
+      timeout: 10000
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible:
+          id: swap-currency-TAO
+      timeout: 5000
+
+# Simple, into a subnet: the price guard joins, and nothing an Advanced reader would set.
+- runFlow: ../helpers/swap_pick_chutes.yaml
+- tapOn:
+      id: swap-tab-advanced-gear
+- extendedWaitUntil:
+      visible:
+          id: swap-slippage-slider
+      timeout: 10000
+- assertNotVisible:
+      id: swap-mev-shield-toggle
+- assertNotVisible:
+      id: swap-allow-partial-toggle
+- assertNotVisible:
+      id: swap-recommended-validator-toggle
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible:
+          id: swap-slippage-slider
+      timeout: 5000
+
+# An amount on the page's own pad.
+- tapOn:
+      id: swap-amount-source
+- scrollUntilVisible:
+      element:
+          id: swap-key-1
+- tapOn:
+      id: swap-key-0
+- tapOn:
+      id: swap-key-point
+- tapOn:
+      id: swap-key-0
+- tapOn:
+      id: swap-key-1
+- scrollUntilVisible:
+      direction: UP
+      element:
+          id: swap-transaction-details
+- assertVisible:
+      id: swap-amount-source
+      text: '0.01'
+
+# Priced and quoted, the details open the summary. Folded, it leads with the total; the fee's parts
+# unfold behind More details.
+- tapOn:
+      id: swap-transaction-details
+- extendedWaitUntil:
+      visible: 'You receive \(estimated\)'
+      timeout: 20000
+- assertVisible: 'Total fees'
+- assertNotVisible: 'Network fee'
+- tapOn:
+      id: swap-review-more
+- extendedWaitUntil:
+      visible: 'Network fee'
+      timeout: 5000
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible: 'You receive \(estimated\)'
+      timeout: 5000
+
+# The sheet did not end the trade.
+- assertVisible:
+      id: swap-amount-source
+      text: '0.01'
+
+# Advanced controls, from Settings.
+- tapOn:
+      id: MoreTab
+- extendedWaitUntil:
+      visible:
+          id: settings-door
+      timeout: 10000
+- tapOn:
+      id: settings-door
+- extendedWaitUntil:
+      visible:
+          id: SettingsTitle
+      timeout: 10000
+- scrollUntilVisible:
+      centerElement: true
+      element:
+          id: advanced-controls-door
+- tapOn:
+      id: advanced-controls-door
+- extendedWaitUntil:
+      visible:
+          id: advanced-controls-toggle
+      timeout: 5000
+- tapOn:
+      id: advanced-controls-toggle
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: advanced-controls-toggle
+      timeout: 5000
+
+# Leaving the tab ended the trade: this is a new one, back on TAO into Root with no amount. Here
+# Advanced offers the validator, but no shield: there is no pool to shield.
+- tapOn:
+      id: SwapTab
+- extendedWaitUntil:
+      visible:
+          id: swap-side-pill-dest
+          text: '.*Root.*'
+          enabled: true
+      timeout: 120000
+- assertNotVisible:
+      id: swap-amount-source
+      text: '0.01'
+- tapOn:
+      id: swap-tab-advanced-gear
+- extendedWaitUntil:
+      visible:
+          id: swap-recommended-validator-toggle
+      timeout: 10000
+- assertNotVisible:
+      id: swap-mev-shield-toggle
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible:
+          id: swap-recommended-validator-toggle
+      timeout: 5000
+
+# Advanced, into a subnet: the shield applies, and with it the relay, chosen inside the sheet. On a
+# subnet the settings run past the fold.
+- runFlow: ../helpers/swap_pick_chutes.yaml
+- tapOn:
+      id: swap-tab-advanced-gear
+- extendedWaitUntil:
+      visible:
+          id: swap-mev-shield-toggle
+      timeout: 10000
+- assertVisible:
+      id: swap-allow-partial-toggle
+- scrollUntilVisible:
+      element:
+          id: swap-relay-account-row
+- tapOn:
+      id: swap-relay-account-row
+- extendedWaitUntil:
+      visible:
+          id: mev-relay-account-none
+      timeout: 5000
+- assertVisible: 'Relay account'
+- assertVisible:
+      id: help-hint-mev-relay-account
+
+# The title's Back returns to the open settings, and the sheet closes from there.
+- tapOn:
+      id: swap-relay-back
+- extendedWaitUntil:
+      visible:
+          id: swap-relay-account-row
+      timeout: 5000
+- assertNotVisible:
+      id: mev-relay-account-none
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible:
+          id: swap-relay-account-row
+      timeout: 5000

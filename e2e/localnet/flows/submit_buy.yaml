@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+---
+# Native review and confirmation are one slide, without a wallet-password dialog.
+- runFlow:
+      file: swipe_confirm.yaml
+      env:
+          SLIDER: swap-confirm-slider
+# Swap starts over after success: the amount typed has left the field. Its empty state cannot be
+# asked for: the field's placeholder also reads as its text.
+- extendedWaitUntil:
+      notVisible:
+          id: swap-amount-source
+          text: ${AMOUNT}
+      timeout: ${RESULT_TIMEOUT_MS}
+- runFlow: toast_gone.yaml

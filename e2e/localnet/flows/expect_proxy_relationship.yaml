@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+# Its row under Proxy delegates on Account details, said as "<name>, [<kind>, ]<tag>[, <note>]":
+# the tag whole, as `relationTag` writes it — its type, and its delay in blocks where it has one
+# (the delays here stay under a thousand, so no grouping) — never the type inside a badge's words.
+# No delay is said as the type with no delay after it: never a delayed tag's prefix.
+- extendedWaitUntil:
+      visible:
+          id: 'account-details-proxy-delegates-[0-9]+'
+          text: "${DELEGATE_LABEL + ', (.*, )?' + PROXY_TYPE + (DELAY === '0' ? '(?! · )' : ' · ' + DELAY + ' blk') + '(, .*)?'}"
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+---
+- runFlow: open_add_account.yaml
+- tapOn:
+      id: add-option-multisig
+- extendedWaitUntil:
+      visible:
+          id: AddMultisigTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# Add Multisig lists create and import, as the extension does.
+- tapOn:
+      id: add-option-${MODE}-multisig
+- extendedWaitUntil:
+      visible:
+          id: 'MultisigCreateTitle|MultisigImportTitle'
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

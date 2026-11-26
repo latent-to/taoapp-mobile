@@ -1,0 +1,126 @@
+# Synthetic, disposable localnet accounts only. The quiz words stay in ignored Maestro artifacts.
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          true: ${PHASE === 'prepare'}
+      commands:
+          - runFlow:
+                file: open_add_account.yaml
+                env:
+                    ON_WALLET: 'true'
+          - tapOn:
+                id: add-option-create
+          - extendedWaitUntil:
+                visible:
+                    id: 'wallet-pin-enter-key-1|seed-phrase-words'
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          # Only the first account of a run sets the wallet PIN; the rest would wait on this check.
+          - runFlow:
+                when:
+                    true: ${FIRST === 'true'}
+                commands:
+                    - runFlow:
+                          when:
+                              visible:
+                                  id: wallet-pin-enter-key-1
+                          commands:
+                              - runFlow:
+                                    file: enter_pin.yaml
+                                    env:
+                                        PREFIX: wallet-pin-enter
+                              - tapOn:
+                                    id: wallet-pin-enter-continue
+                              - extendedWaitUntil:
+                                    visible:
+                                        id: wallet-pin-confirm-key-1
+                                    timeout: ${UI_SETTLE_TIMEOUT_MS}
+                              - runFlow:
+                                    file: enter_pin.yaml
+                                    env:
+                                        PREFIX: wallet-pin-confirm
+                              - runFlow:
+                                    file: system_passcode.yaml
+                                    env:
+                                        NEXT: 'wallet-pin-biometric-skip|seed-phrase-words'
+                              - runFlow:
+                                    when:
+                                        visible:
+                                            id: wallet-pin-biometric-skip
+                                    commands:
+                                        - tapOn:
+                                              id: wallet-pin-biometric-skip
+          - extendedWaitUntil:
+                visible: New account
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - tapOn:
+                text: Account name
+                index: 1
+          - eraseText: 12
+          - inputText: ${LABEL}
+          - tapOn: New account
+          - extendedWaitUntil:
+                visible:
+                    text: Copy seed phrase
+                    enabled: true
+                timeout: ${IMPORT_DERIVE_TIMEOUT_MS}
+          - tapOn: Copy seed phrase
+          - runFlow: clipboard_overlay_gone.yaml
+          - tapOn: I understand
+- runFlow:
+      when:
+          true: ${PHASE === 'finish'}
+      commands:
+          - evalScript: ${output.fixtureWords = JSON.parse(WORDS)}
+          # Disabled while the phrase is still being made: a tap then is lost.
+          - extendedWaitUntil:
+                visible:
+                    id: create-account-primary
+                    enabled: true
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - tapOn:
+                id: create-account-primary
+          - extendedWaitUntil:
+                visible: Check the phrase
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - evalScript: ${output.question = 0}
+          - repeat:
+                times: 3
+                commands:
+                    - copyTextFrom:
+                          text: 'Word [0-9]+'
+                          index: ${output.question}
+                    - evalScript: ${output.wordIndex = Number(maestro.copiedText.replace('Word ', '')) - 1}
+                    - tapOn:
+                          text: ${output.fixtureWords[output.wordIndex]}
+                          below:
+                              text: ${'Word ' + (output.wordIndex + 1)}
+                          index: 0
+                    - evalScript: ${output.question = output.question + 1}
+          # By id: Maestro's text ignores case, and "finish" can be one of the quiz's random words.
+          - tapOn:
+                id: create-account-primary
+                enabled: true
+          - extendedWaitUntil:
+                visible:
+                    id: wallet-success-done
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - evalScript: ${output.fixtureWords = []}
+          - tapOn:
+                id: wallet-success-done
+          - extendedWaitUntil:
+                visible:
+                    id: AccountDetailsTitle
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          # The title is there while the page still slides in, and a Back in that moment does nothing.
+          - waitForAnimationToEnd:
+                timeout: 2000
+          - tapOn: Back
+          - extendedWaitUntil:
+                notVisible:
+                    id: AccountDetailsTitle
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - extendedWaitUntil:
+                visible:
+                    id: account-header-row
+                timeout: ${UI_SETTLE_TIMEOUT_MS}

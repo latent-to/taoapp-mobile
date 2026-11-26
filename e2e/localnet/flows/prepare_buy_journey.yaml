@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+---
+# The account is chosen before the form opens: its balance is the form's.
+- runFlow: open_staking_form.yaml
+# A fresh form pays from Free TAO, and stands on subnet 0 until its destination is chosen.
+- runFlow:
+      file: select_staking_subnet.yaml
+      env:
+          SIDE: dest
+- runFlow: prepare_buy.yaml

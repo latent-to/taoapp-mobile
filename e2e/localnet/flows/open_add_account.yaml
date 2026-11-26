@@ -1,0 +1,18 @@
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          true: ${typeof ON_WALLET === 'undefined'}
+      file: close_page.yaml
+- tapOn:
+      id: account-header-row
+- extendedWaitUntil:
+      visible:
+          id: account-sheet-add
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: account-sheet-add
+- extendedWaitUntil:
+      visible:
+          id: AddAccountTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

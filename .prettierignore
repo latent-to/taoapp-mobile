@@ -1,0 +1,5 @@
+# The deflate dictionary, copied byte for byte from the web app (one very long string constant)
+src/lib/subnet-owner-profile-dictionary.v1.ts
+
+# Backup files as the extension and this app wrote them, compared across both repositories
+src/lib/__tests__/fixtures/backup/

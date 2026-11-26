@@ -1,0 +1,36 @@
+appId: ${APP_ID}
+---
+# The passphrase first: a share typed in first grows its field and keeps its keyboard, which then
+# covers the passphrase field, and the passphrase lands in the share.
+- tapOn:
+      id: multisig-passphrase
+- inputText: ${PASSPHRASE}
+# PasswordField offers the native Done key.
+- pressKey: Enter
+- tapOn:
+      id: multisig-share
+- inputText: ${SHARE}
+# One step: the setup is opened and kept, and the multisig's own page opens.
+- tapOn:
+      id: multisig-import
+# iOS offers to save the passphrase once its field has left the screen, and its sheet hides the
+# page from the hierarchy: either can come first, and the sheet can follow the page.
+- extendedWaitUntil:
+      visible: 'Save Password.*|Account details'
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- waitForAnimationToEnd:
+      timeout: 3000
+- runFlow:
+      when:
+          visible: 'Save Password.*'
+      commands:
+          - tapOn: 'Not Now'
+- extendedWaitUntil:
+      visible:
+          id: AccountDetailsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# The product's literal threshold row; the address row copies the whole address.
+- assertVisible: 'Threshold, 2 of 3 signatories'
+- tapOn:
+      id: account-details-address
+- runFlow: clipboard_overlay_gone.yaml

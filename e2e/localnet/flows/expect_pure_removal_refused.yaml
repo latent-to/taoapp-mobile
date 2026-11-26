@@ -1,0 +1,24 @@
+# From a pure's actions sheet: the chain's removal is shut for the TAO it holds. The choice does
+# not take, so no Review appears (the same tap brings it up on an empty pure). The reason's way out
+# is Send, from this account.
+appId: ${APP_ID}
+---
+- tapOn:
+      id: account-action-remove
+- extendedWaitUntil:
+      visible:
+          id: account-action-remove-chain-reason-balance
+          text: It still holds TAO.
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: account-action-remove-chain
+- waitForAnimationToEnd:
+      timeout: 1000
+- assertNotVisible:
+      id: account-action-remove-review
+- tapOn:
+      id: account-action-remove-way-send
+- extendedWaitUntil:
+      visible:
+          id: send-recipient-input
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

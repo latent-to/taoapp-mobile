@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+---
+- runFlow:
+      file: expect_transfer_signing.yaml
+      env:
+          ENABLED: 'false'
+# Insufficient funds replace the signer slider with the fault pill. Exercise the same
+# rightward gesture on that actual slot, starting beyond the screen's back-swipe edge.
+- swipe:
+      from:
+          id: send-issue
+          point: '25%,50%'
+      direction: RIGHT
+      duration: 1500
+- runFlow: expect_no_submission.yaml

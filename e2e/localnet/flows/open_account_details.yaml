@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+---
+# An account's own page, opened from its actions sheet: its proxies, the pures it is creating and
+# what its proxies hold reserved live there (the Proxies page is gone, 2026-10-29).
+- runFlow:
+      file: open_account_actions.yaml
+      env:
+          LABEL_PATTERN: ${LABEL_PATTERN}
+- tapOn:
+      id: account-action-details
+- extendedWaitUntil:
+      visible:
+          id: AccountDetailsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

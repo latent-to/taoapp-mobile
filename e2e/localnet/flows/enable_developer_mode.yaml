@@ -1,0 +1,17 @@
+# Developer mode on: its network choice appears in place of the list of what it opens.
+appId: ${APP_ID}
+---
+- runFlow: open_developer.yaml
+- runFlow:
+      when:
+          notVisible:
+              id: developer-network-custom
+      commands:
+          - tapOn:
+                id: developer-mode-switch
+          # The DEV icon's alert stands over the screen until it is dismissed.
+          - runFlow: icon_alert.yaml
+- extendedWaitUntil:
+      visible:
+          id: developer-network-custom
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

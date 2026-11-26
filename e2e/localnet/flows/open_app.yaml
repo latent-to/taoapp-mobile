@@ -1,0 +1,48 @@
+# The app as a first run finds it: wiped, loaded from Metro through the dev client, past
+# Welcome, on the tabs. clearState also forgets the dev client's server, so the link names it.
+appId: ${APP_ID}
+---
+- launchApp:
+      clearState: true
+      arguments:
+          EXDevMenuIsOnboardingFinished: true
+- openLink: ${DEV_CLIENT_URL}
+# The dev client's own onboarding sheet can open over the app once the bundle has loaded,
+# whatever the launch argument says, and leaves its developer menu open behind it. The iOS link
+# confirmation can also appear after the link tap. Each hides the app from the accessibility tree,
+# so all three are handled inside every round of the bounded wait.
+- repeat:
+      while:
+          notVisible:
+              id: 'welcome-continue|MetricsTab|app-lock-key-1'
+      times: ${Math.ceil(APP_LOAD_TIMEOUT_MS / 3000)}
+      commands:
+          - runFlow:
+                when:
+                    visible: 'Open in “TAOApp”\?'
+                commands:
+                    - tapOn:
+                          text: 'Open'
+          - runFlow:
+                when:
+                    visible: 'This is the developer menu.*'
+                commands:
+                    - tapOn:
+                          text: 'Continue'
+                          below: 'This is the developer menu.*'
+          - runFlow:
+                when:
+                    visible: 'Runtime version:.*'
+                commands:
+                    - tapOn:
+                          id: 'xmark'
+          - extendedWaitUntil:
+                visible:
+                    id: 'welcome-continue|MetricsTab|app-lock-key-1'
+                timeout: 3000
+                optional: true
+- assertVisible:
+      id: 'welcome-continue|MetricsTab|app-lock-key-1'
+- runFlow: icon_alert.yaml
+- runFlow: unlock_app.yaml
+- runFlow: ../../helpers/app_ready.yaml

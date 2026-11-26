@@ -1,0 +1,22 @@
+# Pending stands over the tabs: back through what is known to be open, then the Wallet tab.
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          true: ${ITEM_OPEN === 'true'}
+      commands:
+          - tapOn: Back
+          - extendedWaitUntil:
+                notVisible:
+                    id: PendingItemTitle
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+- waitForAnimationToEnd:
+      timeout: 1000
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: PendingTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- waitForAnimationToEnd:
+      timeout: 1000
+- runFlow: open_wallet_tab.yaml

@@ -1,0 +1,39 @@
+appId: ${APP_ID}
+---
+- runFlow: open_add_account.yaml
+- tapOn:
+      id: add-option-watch
+- extendedWaitUntil:
+      visible:
+          id: account-sheet-watch-address
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: account-sheet-watch-label
+- inputText: ${LABEL}
+- tapOn:
+      id: account-sheet-watch-address
+- inputText: ${ADDRESS}
+# A whole, valid address becomes its card, and the keyboard goes with the field.
+- extendedWaitUntil:
+      visible:
+          id: account-sheet-watch-address-card
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: account-sheet-watch-submit
+# Adding one account ends on its page, over the wallet; back from it is the wallet.
+- extendedWaitUntil:
+      visible:
+          id: AccountDetailsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# The title is there while the page still slides in, and a Back in that moment does nothing.
+- waitForAnimationToEnd:
+      timeout: 2000
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: AccountDetailsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      visible:
+          id: account-header-row
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

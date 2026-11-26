@@ -1,0 +1,8 @@
+# The Wallet hero reads more than zero: some digit of its figure is not 0.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+      visible:
+          id: lite-balance-currency
+          text: '.*[1-9].*'
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          true: ${typeof ON_WALLET === 'undefined'}
+      file: close_page.yaml
+- tapOn:
+      id: MoreTab
+- runFlow:
+      when:
+          true: ${typeof ON_WALLET === 'undefined'}
+      commands:
+          - tapOn:
+                id: MoreTab
+# The door to Pending is drawn while something waits, and the tabs read that every two minutes: an
+# operation the phone did not make itself shows on the next read. It heads the page: nothing to scroll.
+- extendedWaitUntil:
+      visible:
+          id: ${DOOR}
+      timeout: 135000
+- tapOn:
+      id: ${DOOR}
+- extendedWaitUntil:
+      visible:
+          id: ${TITLE_ID}
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

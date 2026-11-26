@@ -1,0 +1,84 @@
+appId: ${APP_ID}
+---
+# The real account is the active one, shown in its field.
+- tapOn:
+      id: operation-address
+- inputText: ${DELEGATE}
+# A whole, valid address becomes its card, and the keyboard goes with the field.
+- extendedWaitUntil:
+      visible:
+          id: operation-address-card
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# The type is chosen in its sheet: one flat list, the chain's types. The sheet opens at the type
+# chosen before, so the one asked for may stand above it: down first, then up only when it was
+# not below. A swipe down on a list at its top would pull the sheet shut.
+- tapOn:
+      id: operation-proxy-type
+- scrollUntilVisible:
+      element:
+          id: operation-proxy-type-${PROXY_TYPE}
+      direction: DOWN
+      timeout: 10000
+      optional: true
+- runFlow:
+      when:
+          notVisible:
+              id: operation-proxy-type-${PROXY_TYPE}
+      commands:
+          - scrollUntilVisible:
+                element:
+                    id: operation-proxy-type-${PROXY_TYPE}
+                direction: UP
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: operation-proxy-type-${PROXY_TYPE}
+- extendedWaitUntil:
+      notVisible:
+          id: operation-proxy-type-${PROXY_TYPE}
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow:
+      when:
+          true: ${DELAY !== '0'}
+      file: set_proxy_delay.yaml
+- tapOn:
+      id: operation-review
+# Adding a relation has one way to sign: no delegate here can sign it for the real.
+- extendedWaitUntil:
+      visible:
+          id: operation-sign
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# Any asks twice: the first slide opens its warning, the second signs.
+- runFlow:
+      when:
+          true: ${PROXY_TYPE === 'Any'}
+      commands:
+          - swipe:
+                from:
+                    id: operation-sign
+                    point: '5%,50%'
+                direction: RIGHT
+                duration: 700
+          - extendedWaitUntil:
+                visible:
+                    id: red-grant-confirm
+                    enabled: true
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - runFlow:
+                file: swipe_confirm.yaml
+                env:
+                    SLIDER: red-grant-confirm
+- runFlow:
+      when:
+          true: ${PROXY_TYPE !== 'Any'}
+      commands:
+          - runFlow:
+                file: swipe_confirm.yaml
+                env:
+                    SLIDER: operation-sign
+# INTENDED DIFFERENCE: operation returns automatically; chain attribution follows.
+- extendedWaitUntil:
+      notVisible:
+          id: AccountOperationTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow: toast_gone.yaml

@@ -1,0 +1,301 @@
+{
+    "note": "Live Testnet spec 479 (genesis checked), captured 2026-10-15 from the relay.md testnet account: multisig opening and execution, as_multi_threshold_1, the proxy filter behind a multisig hop, and the D3 one-item batch envelope. Each step: the exact call bytes as found in the block, the signer, ProxyExecuted and MultisigExecuted results in event order (inner first), who TransactionFeePaid charged, and every reserved balance change. Never edited by hand.",
+    "genesis": "0x8f9cf856bf558a14440e75569c9e58594757048d7b3a84b5d25f6bd978263105",
+    "spec": 479,
+    "capturedAt": "2026-10-15T08:07:54.282Z",
+    "accounts": {
+        "relay": "5Dcdnzwe316d2tnReWmta1PuiQMeyDJUvrRYnZoMCVtNUbr6",
+        "S1": "5HonRrSuHWbPL9Tk9gJks5bhPpXX9TRaur8FbyQHZFkReemt",
+        "S2": "5EFm2rMEuTxpBdw8bpd44p8t7r5WeNum76JSz3HfD5mYvpZr",
+        "S3": "5GEnACcwFuay8RsWBgvq5SDrnKPkSpDVoAEXEh7WaaGPfZoJ",
+        "M": "5EzTx6vPuADz57GrpG1nkBA8qk8g9PoBwB323SPu5KLQ5LxK",
+        "M1": "5DX7hdTPwwTWvtacHe4dWkJYRrFcA12z6ZjDHTSqX6HqTaXQ",
+        "X": "5CJCZkPWfvY6PUyxzX7A2CjEPZRgEShXezNDkMUopSZM6YfM",
+        "E": "5H1hpnDmthiRUnw6tLYofbQY6sUgV9YEUihXzL2H7bozMjwe",
+        "F": "5GpQucHrEP8HTTEBa9E9nVTRU6SPN52tJ1yWEF1gooZrbNKs"
+    },
+    "scenarios": [
+        {
+            "name": "1-multisig-2of3",
+            "expectation": "S1 as_multi(None, transfer_keep_alive(S1,1000), 0 weight) -> NewMultisig, S1 reserved +196000000; S2 as_multi(Some(tp), 2x weight) -> MultisigExecuted Ok, S1 unreserved, M -1000",
+            "steps": [
+                {
+                    "label": "s1: S1 as_multi(2, [S2,S3], None, call, max_weight 0/0)",
+                    "signer": "S1",
+                    "callHex": "0x0d0102000860e6db344b8d3590995a1103bdc0043b7cb0b6c3f369869eef57399de018eb60b89fdee1a32ddc2f2f9c0ed27bae47f3aef4e66e9f6b20f7c6b09d0417fedb0800050300fe081c624f2c17bd6ceaaf4604cf9382eb9e2caa11826cc2b5e85572d6b84839a10f0000",
+                    "block": 8225789,
+                    "extIndex": 6,
+                    "callHash": "0xc037e870929f7f042057d04b67f3344b1e78032abf2bd1cb718818b4c67999f0",
+                    "timepoint": {
+                        "height": 8225789,
+                        "index": 6
+                    },
+                    "maxWeight": null,
+                    "proxyExecuted": [],
+                    "multisigExecuted": [],
+                    "feePaidBy": "5HonRrSuHWbPL9Tk9gJks5bhPpXX9TRaur8FbyQHZFkReemt",
+                    "reservedDelta": {
+                        "S1": "196000000"
+                    }
+                },
+                {
+                    "label": "s1: S2 as_multi(2, [S3,S1], Some(8225789-6), call, max_weight 2x)",
+                    "signer": "S2",
+                    "callHex": "0x0d01020008b89fdee1a32ddc2f2f9c0ed27bae47f3aef4e66e9f6b20f7c6b09d0417fedb08fe081c624f2c17bd6ceaaf4604cf9382eb9e2caa11826cc2b5e85572d6b8483901fd837d0006000000050300fe081c624f2c17bd6ceaaf4604cf9382eb9e2caa11826cc2b5e85572d6b84839a10fc2f9d56a79f3",
+                    "block": 8225792,
+                    "extIndex": 6,
+                    "callHash": "0xc037e870929f7f042057d04b67f3344b1e78032abf2bd1cb718818b4c67999f0",
+                    "timepoint": {
+                        "height": 8225789,
+                        "index": 6
+                    },
+                    "maxWeight": {
+                        "refTime": "448102000",
+                        "proofSize": "15582"
+                    },
+                    "proxyExecuted": [],
+                    "multisigExecuted": [
+                        {
+                            "result": "Ok"
+                        }
+                    ],
+                    "feePaidBy": "5EFm2rMEuTxpBdw8bpd44p8t7r5WeNum76JSz3HfD5mYvpZr",
+                    "reservedDelta": {
+                        "S1": "-196000000"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "2-as-multi-threshold-1",
+            "expectation": "S2 as_multi_threshold_1([S1], system.remark) -> MultisigExecuted Ok",
+            "steps": [
+                {
+                    "label": "S2 as_multi_threshold_1([S1], system.remark)",
+                    "signer": "S2",
+                    "callHex": "0x0d0004fe081c624f2c17bd6ceaaf4604cf9382eb9e2caa11826cc2b5e85572d6b8483900004c7431733362207332207468726573686f6c6431",
+                    "block": 8225795,
+                    "extIndex": 6,
+                    "callHash": null,
+                    "timepoint": null,
+                    "maxWeight": null,
+                    "proxyExecuted": [],
+                    "multisigExecuted": [
+                        {
+                            "result": "Ok"
+                        }
+                    ],
+                    "feePaidBy": "5EFm2rMEuTxpBdw8bpd44p8t7r5WeNum76JSz3HfD5mYvpZr",
+                    "reservedDelta": {}
+                }
+            ]
+        },
+        {
+            "name": "3-multisig-hop-proxy-filter",
+            "expectation": "X add_proxy(M, NonTransfer); via 2-of-3: proxy(X, NonTransfer, remark) -> ProxyExecuted Ok; proxy(X, NonTransfer, transfer_keep_alive) -> ProxyExecuted Err CallFiltered, MultisigExecuted Ok",
+            "steps": [
+                {
+                    "label": "X add_proxy(M, NonTransfer, 0)",
+                    "signer": "X",
+                    "callHex": "0x1001008178e7eb71152c5e2faafcddc4c7cca0ef5e4ae3ddb31ec6945c6d9788c36f850300000000",
+                    "block": 8225798,
+                    "extIndex": 6,
+                    "callHash": null,
+                    "timepoint": null,
+                    "maxWeight": null,
+                    "proxyExecuted": [],
+                    "multisigExecuted": [],
+                    "feePaidBy": "5CJCZkPWfvY6PUyxzX7A2CjEPZRgEShXezNDkMUopSZM6YfM",
+                    "reservedDelta": {
+                        "X": "93000000"
+                    }
+                },
+                {
+                    "label": "s3a: S1 as_multi(2, [S2,S3], None, call, max_weight 0/0)",
+                    "signer": "S1",
+                    "callHex": "0x0d0102000860e6db344b8d3590995a1103bdc0043b7cb0b6c3f369869eef57399de018eb60b89fdee1a32ddc2f2f9c0ed27bae47f3aef4e66e9f6b20f7c6b09d0417fedb08001000000a4ad4b83562de707876675280825991780aff63bbed8dca8025786d3237ef650103000030743173336220733320686f700000",
+                    "block": 8225801,
+                    "extIndex": 6,
+                    "callHash": "0x16c454a7517c8a778497ac954159b41aad20a6478a4c946a99b9bd4cac4ec40f",
+                    "timepoint": {
+                        "height": 8225801,
+                        "index": 6
+                    },
+                    "maxWeight": null,
+                    "proxyExecuted": [],
+                    "multisigExecuted": [],
+                    "feePaidBy": "5HonRrSuHWbPL9Tk9gJks5bhPpXX9TRaur8FbyQHZFkReemt",
+                    "reservedDelta": {
+                        "S1": "196000000"
+                    }
+                },
+                {
+                    "label": "s3a: S2 as_multi(2, [S3,S1], Some(8225801-6), call, max_weight 2x)",
+                    "signer": "S2",
+                    "callHex": "0x0d01020008b89fdee1a32ddc2f2f9c0ed27bae47f3aef4e66e9f6b20f7c6b09d0417fedb08fe081c624f2c17bd6ceaaf4604cf9382eb9e2caa11826cc2b5e85572d6b848390109847d00060000001000000a4ad4b83562de707876675280825991780aff63bbed8dca8025786d3237ef650103000030743173336220733320686f7032a672d772a20100",
+                    "block": 8225804,
+                    "extIndex": 6,
+                    "callHash": "0x16c454a7517c8a778497ac954159b41aad20a6478a4c946a99b9bd4cac4ec40f",
+                    "timepoint": {
+                        "height": 8225801,
+                        "index": 6
+                    },
+                    "maxWeight": {
+                        "refTime": "903653772",
+                        "proofSize": "26780"
+                    },
+                    "proxyExecuted": [
+                        {
+                            "result": "Ok"
+                        }
+                    ],
+                    "multisigExecuted": [
+                        {
+                            "result": "Ok"
+                        }
+                    ],
+                    "feePaidBy": "5EFm2rMEuTxpBdw8bpd44p8t7r5WeNum76JSz3HfD5mYvpZr",
+                    "reservedDelta": {
+                        "S1": "-196000000"
+                    }
+                },
+                {
+                    "label": "s3b: S1 as_multi(2, [S2,S3], None, call, max_weight 0/0)",
+                    "signer": "S1",
+                    "callHex": "0x0d0102000860e6db344b8d3590995a1103bdc0043b7cb0b6c3f369869eef57399de018eb60b89fdee1a32ddc2f2f9c0ed27bae47f3aef4e66e9f6b20f7c6b09d0417fedb08001000000a4ad4b83562de707876675280825991780aff63bbed8dca8025786d3237ef650103050300fe081c624f2c17bd6ceaaf4604cf9382eb9e2caa11826cc2b5e85572d6b84839a10f0000",
+                    "block": 8225807,
+                    "extIndex": 5,
+                    "callHash": "0x9414c36d07134f306561e172590b9484f27b2ec24586a5f8b71e4a5544efa428",
+                    "timepoint": {
+                        "height": 8225807,
+                        "index": 5
+                    },
+                    "maxWeight": null,
+                    "proxyExecuted": [],
+                    "multisigExecuted": [],
+                    "feePaidBy": "5HonRrSuHWbPL9Tk9gJks5bhPpXX9TRaur8FbyQHZFkReemt",
+                    "reservedDelta": {
+                        "S1": "196000000"
+                    }
+                },
+                {
+                    "label": "s3b: S2 as_multi(2, [S3,S1], Some(8225807-5), call, max_weight 2x)",
+                    "signer": "S2",
+                    "callHex": "0x0d01020008b89fdee1a32ddc2f2f9c0ed27bae47f3aef4e66e9f6b20f7c6b09d0417fedb08fe081c624f2c17bd6ceaaf4604cf9382eb9e2caa11826cc2b5e85572d6b84839010f847d00050000001000000a4ad4b83562de707876675280825991780aff63bbed8dca8025786d3237ef650103050300fe081c624f2c17bd6ceaaf4604cf9382eb9e2caa11826cc2b5e85572d6b84839a10f039cb33649ba120200",
+                    "block": 8225810,
+                    "extIndex": 5,
+                    "callHash": "0x9414c36d07134f306561e172590b9484f27b2ec24586a5f8b71e4a5544efa428",
+                    "timepoint": {
+                        "height": 8225807,
+                        "index": 5
+                    },
+                    "maxWeight": {
+                        "refTime": "1228321692",
+                        "proofSize": "33966"
+                    },
+                    "proxyExecuted": [
+                        {
+                            "result": "Err",
+                            "error": "system.CallFiltered"
+                        }
+                    ],
+                    "multisigExecuted": [
+                        {
+                            "result": "Ok"
+                        }
+                    ],
+                    "feePaidBy": "5EFm2rMEuTxpBdw8bpd44p8t7r5WeNum76JSz3HfD5mYvpZr",
+                    "reservedDelta": {
+                        "S1": "-196000000"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "4-d3-batch-envelope",
+            "expectation": "E (NonCritical proxy F, consent on, drained): F batch([proxy(E, set_real_pays_fee(F,false))]) Ok, fee by F, RealPaysFeeSet false; F batch([proxy(E, batch_all([remark]))]) -> ProxyExecuted Ok",
+            "steps": [
+                {
+                    "label": "E add_proxy(F, NonCritical, 0)",
+                    "signer": "E",
+                    "callHex": "0x100100d246acd7e75d50740baca1f660502cba312508dc9608bf7bde997756fbd542790200000000",
+                    "block": 8225813,
+                    "extIndex": 6,
+                    "callHash": null,
+                    "timepoint": null,
+                    "maxWeight": null,
+                    "proxyExecuted": [],
+                    "multisigExecuted": [],
+                    "feePaidBy": "5H1hpnDmthiRUnw6tLYofbQY6sUgV9YEUihXzL2H7bozMjwe",
+                    "reservedDelta": {
+                        "E": "93000000"
+                    }
+                },
+                {
+                    "label": "E set_real_pays_fee(F, true)",
+                    "signer": "E",
+                    "callHex": "0x100b00d246acd7e75d50740baca1f660502cba312508dc9608bf7bde997756fbd5427901",
+                    "block": 8225816,
+                    "extIndex": 7,
+                    "callHash": null,
+                    "timepoint": null,
+                    "maxWeight": null,
+                    "proxyExecuted": [],
+                    "multisigExecuted": [],
+                    "feePaidBy": "5H1hpnDmthiRUnw6tLYofbQY6sUgV9YEUihXzL2H7bozMjwe",
+                    "reservedDelta": {}
+                },
+                {
+                    "label": "E transfer_all(relay, keep_alive=true)",
+                    "signer": "E",
+                    "callHex": "0x05040044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f82601",
+                    "block": 8225819,
+                    "extIndex": 7,
+                    "callHash": null,
+                    "timepoint": null,
+                    "maxWeight": null,
+                    "proxyExecuted": [],
+                    "multisigExecuted": [],
+                    "feePaidBy": "5H1hpnDmthiRUnw6tLYofbQY6sUgV9YEUihXzL2H7bozMjwe",
+                    "reservedDelta": {}
+                },
+                {
+                    "label": "F utility.batch([proxy(E, NonCritical, proxy.set_real_pays_fee(F, false))])",
+                    "signer": "F",
+                    "callHex": "0x0b0004100000dae3524b007f73353fbcac2077925d8087ee72707e92b3ffd4ac966295b5cb680102100b00d246acd7e75d50740baca1f660502cba312508dc9608bf7bde997756fbd5427900",
+                    "block": 8225822,
+                    "extIndex": 6,
+                    "callHash": null,
+                    "timepoint": null,
+                    "maxWeight": null,
+                    "proxyExecuted": [
+                        {
+                            "result": "Ok"
+                        }
+                    ],
+                    "multisigExecuted": [],
+                    "feePaidBy": "5GpQucHrEP8HTTEBa9E9nVTRU6SPN52tJ1yWEF1gooZrbNKs",
+                    "reservedDelta": {}
+                },
+                {
+                    "label": "F utility.batch([proxy(E, NonCritical, utility.batch_all([system.remark]))])",
+                    "signer": "F",
+                    "callHex": "0x0b0004100000dae3524b007f73353fbcac2077925d8087ee72707e92b3ffd4ac966295b5cb6801020b020400004874317333622073342062617463685f616c6c",
+                    "block": 8225825,
+                    "extIndex": 6,
+                    "callHash": null,
+                    "timepoint": null,
+                    "maxWeight": null,
+                    "proxyExecuted": [
+                        {
+                            "result": "Ok"
+                        }
+                    ],
+                    "multisigExecuted": [],
+                    "feePaidBy": "5GpQucHrEP8HTTEBa9E9nVTRU6SPN52tJ1yWEF1gooZrbNKs",
+                    "reservedDelta": {}
+                }
+            ]
+        }
+    ]
+}

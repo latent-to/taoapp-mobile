@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+---
+- runFlow: create_multisig.yaml
+- runFlow:
+      file: expect_account_label.yaml
+      env:
+          ON_WALLET: 'true'

@@ -1,0 +1,11 @@
+# Types PIN on the keypad whose keys are `${PREFIX}-key-<digit>`, one digit at a time.
+appId: ${APP_ID}
+---
+- evalScript: ${output.pinDigit = 0}
+- repeat:
+      while:
+          true: ${output.pinDigit < PIN.length}
+      commands:
+          - tapOn:
+                id: ${PREFIX + '-key-' + PIN.charAt(output.pinDigit)}
+          - evalScript: ${output.pinDigit = output.pinDigit + 1}

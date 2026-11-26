@@ -1,0 +1,89 @@
+# After every open_app.yaml: Settings asks immediately, before any transaction. clearState
+# takes the answer with it on iOS 26.5, and the question would otherwise rise over a later step.
+appId: ${APP_ID}
+---
+# open_app.yaml passes Welcome via Explore without an account. Auto opens Metrics;
+# a tab-bar button alone does not establish which screen has arrived.
+- extendedWaitUntil:
+      visible:
+          id: MarketTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: MoreTab
+- extendedWaitUntil:
+      visible:
+          id: MoreTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: settings-door
+- extendedWaitUntil:
+      visible:
+          id: SettingsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# Centered: at the list's end the row sits under the translucent tab bar, where a tap at its
+# centre lands on the Swap tab instead.
+- scrollUntilVisible:
+      element:
+          id: notifications-door
+      direction: DOWN
+      centerElement: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: notifications-door
+- extendedWaitUntil:
+      visible:
+          id: NotificationsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      visible:
+          id: transaction-notifications-toggle
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# SettingsRow owns role="switch" and accessibilityState.checked; AppSwitch is
+# decorative. React Native on iOS exposes that checked state as value "1" (on),
+# "0" (off), which Maestro exposes as text.
+- runFlow:
+      when:
+          notVisible:
+              id: transaction-notifications-toggle
+              text: '1'
+      commands:
+          - tapOn:
+                id: transaction-notifications-toggle
+          # A persistent MCP driver retains launchApp's default all:allow policy and taps
+          # the system permission button while reading its hierarchy. The next explicit
+          # Allow would race that real grant. A fresh CLI driver still needs the UI tap.
+          - runFlow:
+                when:
+                    true: ${typeof DRIVER_HANDLES_PERMISSIONS === 'undefined' || DRIVER_HANDLES_PERMISSIONS !== 'true'}
+                commands:
+                    - extendedWaitUntil:
+                          visible: '.*Would Like to Send You Notifications.*'
+                          timeout: ${UI_SETTLE_TIMEOUT_MS}
+                    - tapOn: Allow
+- extendedWaitUntil:
+      visible:
+          id: transaction-notifications-toggle
+          text: '1'
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- assertVisible:
+      id: transaction-notifications-toggle
+      text: '1'
+# Back to the first tab, where open_app.yaml leaves a test.
+- tapOn: Back
+- extendedWaitUntil:
+      visible:
+          id: SettingsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn: Back
+- extendedWaitUntil:
+      visible:
+          id: MoreTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: MetricsTab
+- extendedWaitUntil:
+      visible:
+          id: MarketTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

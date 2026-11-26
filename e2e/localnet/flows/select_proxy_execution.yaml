@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+- runFlow:
+      file: pick_signing_route.yaml
+      env:
+          HOST: swap
+# The primary applied the pick and closed the chooser: back on the form.
+- assertVisible:
+      id: swap-confirm-slider
+- assertVisible:
+      id: swap-route-pen

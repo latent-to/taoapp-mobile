@@ -1,0 +1,30 @@
+appId: ${APP_ID}
+---
+- tapOn:
+      id: wallet-send-button
+- extendedWaitUntil:
+      visible:
+          id: send-recipient-input
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: send-recipient-input
+- inputText: ${RECIPIENT}
+# A whole, valid address becomes its card, and the keyboard goes with the field.
+- extendedWaitUntil:
+      visible:
+          id: send-recipient-card
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# Nothing typed, the shares stand in the slot; they open once the maximum is known.
+- extendedWaitUntil:
+      visible:
+          id: send-share-${PERCENT}
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: send-share-${PERCENT}
+# An amount in the field, the slider takes the slot.
+- extendedWaitUntil:
+      visible:
+          id: send-confirm-slider
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

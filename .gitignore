@@ -1,0 +1,74 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.keystore
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+/credentials.json
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env
+.env.*
+!.env.example
+.push-test.local.json
+/google-services.json
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android
+# local Expo modules build their native code in place
+modules/*/android/build/
+modules/*/android/.cxx/
+modules/*/ios/build/
+
+# Cursor AI
+.cursor
+.idea
+
+# Python
+__pycache__/
+*.py[cod]
+
+# logs
+*.log
+
+# e2e localnet runs
+e2e/localnet/test-results/
+
+# Local signing, reports, and editor state
+/.claude/
+/.superpowers/
+/build-device/
+/build-device-release/
+/coverage/
+/playwright-report/
+/GoogleService-Info.plist

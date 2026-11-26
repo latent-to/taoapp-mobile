@@ -1,0 +1,21 @@
+# The wallet holds the account: its row is in the account sheet the header opens.
+appId: ${APP_ID}
+---
+- runFlow: return_to_wallet.yaml
+- tapOn:
+      id: account-header-row
+- extendedWaitUntil:
+      visible:
+          id: account-sheet
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- scrollUntilVisible:
+      element:
+          id: account-sheet-row-${ADDRESS}
+      direction: DOWN
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible:
+          id: account-sheet
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

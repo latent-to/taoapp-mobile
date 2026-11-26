@@ -1,0 +1,35 @@
+# Waits until the control ID is checked, or unchecked with CHECKED 'false'. Each platform reports
+# the state its own way: iOS speaks it in the accessibility value, which Maestro reads as text
+# (IOS_TEXT, what this control says in the state awaited), and its `checked` stays false; Android
+# sets `checked` itself and keeps the label as text.
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          platform: iOS
+      commands:
+          - extendedWaitUntil:
+                visible:
+                    id: ${ID}
+                    text: ${IOS_TEXT}
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow:
+      when:
+          platform: Android
+          true: ${typeof CHECKED === 'undefined' || CHECKED === 'true'}
+      commands:
+          - extendedWaitUntil:
+                visible:
+                    id: ${ID}
+                    checked: true
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow:
+      when:
+          platform: Android
+          true: ${CHECKED === 'false'}
+      commands:
+          - extendedWaitUntil:
+                visible:
+                    id: ${ID}
+                    checked: false
+                timeout: ${UI_SETTLE_TIMEOUT_MS}

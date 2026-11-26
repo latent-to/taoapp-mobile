@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+---
+# Wait for resolution: one selector then taps whichever live multi-route face is drawn.
+- extendedWaitUntil:
+      visible:
+          id: ${HOST + '-route-(face|pen)'}
+          text: 'Choose signer|Change signer'
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: ${HOST + '-route-(face|pen)'}
+      text: 'Choose signer|Change signer'
+      enabled: true
+- extendedWaitUntil:
+      visible:
+          id: ${HOST + '-route-choice'}
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# The flat face: every route on one list.
+- tapOn:
+      id: route-chooser-face-list

@@ -1,0 +1,25 @@
+{
+    "name": "wc-test-dapp",
+    "private": true,
+    "license": "MIT",
+    "version": "0.0.0",
+    "type": "module",
+    "description": "A one-page site that connects to TAOApp over WalletConnect, to exercise its wallet side.",
+    "scripts": {
+        "dev": "vite --host",
+        "build": "vite build"
+    },
+    "dependencies": {
+        "@noble/ciphers": "2.1.1",
+        "@polkadot/api": "17.0.2",
+        "@polkadot/util": "14.0.1",
+        "@polkadot/util-crypto": "14.0.1",
+        "@walletconnect/sign-client": "2.23.7",
+        "@walletconnect/utils": "2.23.7",
+        "mlkem": "2.7.0",
+        "qrcode": "1.5.4"
+    },
+    "devDependencies": {
+        "vite": "8.3.3"
+    }
+}

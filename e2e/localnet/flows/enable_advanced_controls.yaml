@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          true: ${typeof ON_WALLET === 'undefined'}
+      file: close_page.yaml
+- tapOn:
+      id: MoreTab
+- tapOn:
+      id: MoreTab
+- tapOn:
+      id: settings-door
+# The door sits in Trading, below the first screen of Settings. Centered: at a screen's end the
+# row sits under the translucent tab bar, where a tap at its centre lands on the Swap tab.
+- scrollUntilVisible:
+      element:
+          id: advanced-controls-door
+      direction: DOWN
+      centerElement: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: advanced-controls-door
+- runFlow:
+      file: set_checked.yaml
+      env:
+          ID: advanced-controls-toggle
+          TAP_ID: advanced-controls-toggle
+          CHECKED: 'true'
+          IOS_CHECKED: '.*\b(checked|[Oo]n|1)\b.*'
+          IOS_UNCHECKED: '.*\b(unchecked|[Oo]ff|0)\b.*'
+- tapOn: Back
+- tapOn: Back
+- tapOn:
+      id: WalletTab

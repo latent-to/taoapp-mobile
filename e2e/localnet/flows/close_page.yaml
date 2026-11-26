@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          visible:
+              id: sheet-close
+      commands:
+          - tapOn:
+                id: sheet-close
+- repeat:
+      while:
+          visible:
+              id: 'AccountOperationTitle|AddMultisigTitle|MultisigCreateTitle|MultisigImportTitle|PickAccountsTitle|MultisigShareTitle|AccountDetailsTitle|PendingTitle|PendingItemTitle|AddAccountTitle|AddProxyTitle|AccountsTitle|SendTitle'
+      times: 8
+      commands:
+          - tapOn: Back
+- runFlow: return_to_wallet.yaml

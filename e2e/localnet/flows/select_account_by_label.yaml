@@ -1,0 +1,23 @@
+# Picks the account by its name in the account sheet. Who really signs is read from the chain.
+appId: ${APP_ID}
+---
+- tapOn:
+      id: account-header-row
+- extendedWaitUntil:
+      visible:
+          id: account-sheet
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# On iOS the rows sit beside the sheet's container, not inside it, so a row is known by its id.
+- tapOn:
+      id: 'account-sheet-row-.*'
+      text: ${LABEL_PATTERN}
+- extendedWaitUntil:
+      notVisible:
+          id: account-sheet
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# Switching the account puts the wallet through "Loading wallet…", which has no header row;
+# the header is waited for, not assumed.
+- extendedWaitUntil:
+      visible:
+          id: account-header-row
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

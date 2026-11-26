@@ -1,0 +1,91 @@
+# Existing Pending actions, scoped to the named participant and the exact operation.
+appId: ${APP_ID}
+---
+# Pending lists the item unless the previous step left it open.
+- runFlow:
+      when:
+          true: ${ITEM_OPEN !== 'true'}
+      file: open_pending_item.yaml
+      env:
+          CALL_HASH: ${CALL_HASH}
+- scrollUntilVisible:
+      element:
+          id: pending-as-.*
+          text: ${'As ' + SIGNATORY_LABEL}
+      direction: DOWN
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# Relative selection excludes earlier groups; index 0 is this group's first matching action,
+# including the suffixed stable ID used for the second executor.
+- tapOn:
+      id: ${'pending-action-' + ACTION + '(-.*)?'}
+      below:
+          id: pending-as-.*
+          text: ${'As ' + SIGNATORY_LABEL}
+      index: 0
+- runFlow:
+      when:
+          true: ${MODE === 'blocked'}
+      commands:
+          - extendedWaitUntil:
+                visible: ${ISSUE}
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - assertNotVisible:
+                id: pending-sign
+                enabled: true
+          - swipe:
+                from:
+                    text: ${ISSUE}
+                    point: '25%,50%'
+                direction: RIGHT
+                duration: 1500
+          - assertNotVisible:
+                id: fresh-auth-key-1
+          - assertNotVisible:
+                id: toast-message
+                text: '.*Operation submitted.*'
+          # The refusal stands; the spec then proves on chain that nothing moved.
+          - assertVisible: ${ISSUE}
+- runFlow:
+      when:
+          true: ${MODE !== 'blocked'}
+      commands:
+          # The As group already named the signer: one route, a plain slide.
+          - extendedWaitUntil:
+                visible:
+                    id: pending-sign
+                    enabled: true
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          # The actual reviewed leaf, not merely a preceding As header, owns eligibility.
+          # A missing requested action must not fall through into the next participant's group.
+          - assertVisible:
+                id: pending-route-[0-9]+
+                text: ${SIGNATORY_LABEL + ', signs'}
+          - assertVisible:
+                id: pending-sign
+                enabled: true
+- runFlow:
+      when:
+          true: ${MODE === 'submit'}
+      commands:
+          - runFlow:
+                file: swipe_confirm.yaml
+                env:
+                    SLIDER: pending-sign
+          - extendedWaitUntil:
+                visible:
+                    id: PendingTitle
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - runFlow: toast_gone.yaml
+- runFlow:
+      when:
+          true: ${MODE !== 'submit'}
+      commands:
+          - runFlow:
+                when:
+                    visible:
+                        id: pending-back
+                commands:
+                    - tapOn:
+                          id: pending-back
+          - assertVisible:
+                id: PendingItemTitle

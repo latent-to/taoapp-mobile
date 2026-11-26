@@ -1,0 +1,41 @@
+appId: ${APP_ID}
+---
+# From its actions sheet: Remove → This phone and chain → its review, as it.
+- tapOn:
+      id: account-action-remove
+- tapOn:
+      id: account-action-remove-chain
+- tapOn:
+      id: account-action-remove-review
+# The page opens once the sheet has closed; its kill check runs, and Review waits for it.
+- extendedWaitUntil:
+      visible:
+          id: AccountOperationTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      notVisible:
+          id: operation-kill-checking
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      visible:
+          id: operation-review
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: operation-review
+# Its controller is the one way to sign for it; the chain's fee payer says who did.
+- extendedWaitUntil:
+      visible:
+          id: operation-sign
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow:
+      file: swipe_confirm.yaml
+      env:
+          SLIDER: operation-sign
+# INTENDED DIFFERENCE: operation returns automatically; chain attribution follows.
+- extendedWaitUntil:
+      notVisible:
+          id: AccountOperationTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow: toast_gone.yaml

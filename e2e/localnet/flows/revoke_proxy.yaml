@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+---
+# On its Account details: Edit on its delegates, then the delegate's own Remove.
+- tapOn:
+      id: account-details-proxy-delegates-edit
+- tapOn:
+      id: 'account-details-proxy-delegates-.*-remove-button'
+      text: ${'Remove ' + DELEGATE_LABEL + ', .*'}
+- tapOn:
+      id: operation-review
+- runFlow:
+      file: choose_step_route.yaml
+      env:
+          HOST: operation
+- runFlow:
+      file: swipe_confirm.yaml
+      env:
+          SLIDER: operation-sign
+# INTENDED DIFFERENCE: operation returns automatically; chain attribution follows.
+- extendedWaitUntil:
+      notVisible:
+          id: AccountOperationTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow: toast_gone.yaml

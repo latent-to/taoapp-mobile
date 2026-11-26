@@ -1,0 +1,25 @@
+appId: ${APP_ID}
+---
+- runFlow: open_pending_item.yaml
+# The signer's line itself, not the same words anywhere on the page.
+- assertVisible:
+      id: pending-as-.*
+      text: As Alice
+- tapOn:
+      id: pending-action-cancel
+# The As group already named the signer: one route, a plain slide.
+- extendedWaitUntil:
+      visible:
+          id: pending-sign
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow:
+      file: swipe_confirm.yaml
+      env:
+          SLIDER: pending-sign
+# INTENDED DIFFERENCE: no executed/cancelled result; return to Pending, then chain.
+- extendedWaitUntil:
+      visible:
+          id: PendingTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow: toast_gone.yaml

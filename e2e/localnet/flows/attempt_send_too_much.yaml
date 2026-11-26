@@ -1,0 +1,26 @@
+appId: ${APP_ID}
+---
+# More than the account can send and pay for, read back from the field: the fault stands in the
+# slider's place, and there is nothing to review.
+- assertVisible:
+      id: send-amount
+      text: ${AMOUNT_PATTERN}
+- extendedWaitUntil:
+      visible:
+          id: send-issue
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- assertVisible: 'Not enough TAO \+ fee'
+- assertVisible:
+      id: send-details
+      enabled: false
+# The gesture is made on what stands there, past the screen's back-swipe edge.
+- swipe:
+      from:
+          id: send-issue
+          point: '25%,50%'
+      direction: RIGHT
+      duration: 1500
+- assertVisible:
+      id: SendTitle
+- assertVisible:
+      id: send-issue

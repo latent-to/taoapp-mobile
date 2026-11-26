@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+---
+- tapOn:
+      id: multisig-share-passphrase
+- inputText: ${PASSPHRASE}
+# PasswordField offers the native Done key.
+- pressKey: Enter
+- tapOn:
+      id: multisig-share-make
+- extendedWaitUntil:
+      visible:
+          id: multisig-share-copy
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: multisig-share-copy
+- runFlow: clipboard_overlay_gone.yaml

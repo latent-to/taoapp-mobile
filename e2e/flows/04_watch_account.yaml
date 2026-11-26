@@ -1,0 +1,330 @@
+# Test: someone with no keys on this phone adds an address to look at, browses it, adds a second
+# and tries to send. Nothing is signed, so the screens are the proof.
+#
+# Runs against Finney's backend. The first address must hold stake outside SN 0, in a subnet the
+# screener knows.
+
+appId: ${APP_ID}
+---
+- clearState
+- launchApp
+- runFlow: ../helpers/app_ready.yaml
+
+- tapOn:
+      id: WalletTab
+- extendedWaitUntil:
+      visible: 'Your wallet starts here'
+      timeout: 10000
+- tapOn: 'Add account'
+- extendedWaitUntil:
+      visible:
+          id: add-option-watch
+      timeout: 10000
+- tapOn:
+      id: add-option-watch
+# The page slides in: typing reaches its field once it stands still.
+- extendedWaitUntil:
+      visible:
+          id: account-sheet-watch-address
+      timeout: 10000
+- waitForAnimationToEnd:
+      timeout: 3000
+- assertVisible:
+      id: account-sheet-watch-submit
+      enabled: false
+
+# Short of a whole address nothing is judged yet, and nothing can be added.
+- tapOn:
+      id: account-sheet-watch-address
+- inputText: '5HiFDVNX4ivCJFt9RvgRCtQKmAPgAXGX8BRgX3XKqfY9fFv'
+- assertNotVisible: 'Not a valid address.'
+- assertVisible:
+      id: account-sheet-watch-submit
+      enabled: false
+
+# Whole, with a wrong last character: the checksum refuses it where it is typed.
+- inputText: 'F'
+- extendedWaitUntil:
+      visible: 'Not a valid address.'
+      timeout: 5000
+- assertVisible:
+      id: account-sheet-watch-submit
+      enabled: false
+
+# The right last character: the field becomes the account's card, and it can be added.
+- eraseText: 1
+- inputText: 'e'
+- extendedWaitUntil:
+      visible:
+          id: account-sheet-watch-address-card
+      timeout: 5000
+- assertVisible:
+      id: account-sheet-watch-submit
+      enabled: true
+- tapOn:
+      id: account-sheet-watch-submit
+
+# Adding an account ends on its page, over the wallet.
+- extendedWaitUntil:
+      visible:
+          id: AccountDetailsTitle
+      timeout: 15000
+- waitForAnimationToEnd:
+      timeout: 2000
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: AccountDetailsTitle
+      timeout: 10000
+
+# A first look at an account loads it in full, which has taken over a minute. Then a holding opens its
+# position, and the sheet closes with nothing done.
+- extendedWaitUntil:
+      visible:
+          id: wallet-send-button
+      timeout: 120000
+- scrollUntilVisible:
+      element:
+          id: 'wallet-asset-[1-9][0-9]*'
+- tapOn:
+      id: 'wallet-asset-[1-9][0-9]*'
+- extendedWaitUntil:
+      visible:
+          id: open-subnet-button
+          enabled: true
+      timeout: 15000
+# The sheet keeps filling in after it rises: a position holding locked stake gains its Locked row
+# from a read of its own, and the sheet grows by that row. A tap on its ✕ before then lands where
+# the subject row ends up. So the flow waits for that row (a position without one skips the wait),
+# then for the sheet to stand still.
+- extendedWaitUntil:
+      visible:
+          id: position-locked-row
+      timeout: 10000
+      optional: true
+- waitForAnimationToEnd:
+      timeout: 5000
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible:
+          id: open-subnet-button
+      timeout: 5000
+
+# From the position, its subnet: the sheet goes with the trip and does not come back.
+- tapOn:
+      id: 'wallet-asset-[1-9][0-9]*'
+- extendedWaitUntil:
+      visible:
+          id: open-subnet-button
+          enabled: true
+      timeout: 15000
+# The sheet settles first, as above.
+- extendedWaitUntil:
+      visible:
+          id: position-locked-row
+      timeout: 10000
+      optional: true
+- waitForAnimationToEnd:
+      timeout: 5000
+- tapOn:
+      id: open-subnet-button
+- extendedWaitUntil:
+      visible:
+          id: watchlist-filter-button
+      timeout: 10000
+- tapOn:
+      id: back-button
+- extendedWaitUntil:
+      notVisible:
+          id: watchlist-filter-button
+      timeout: 10000
+- assertNotVisible:
+      id: open-subnet-button
+
+# Trades takes the positions' place and reaches its end: rows and their footer, or the empty line.
+- tapOn: Trades
+- extendedWaitUntil:
+      notVisible:
+          id: 'wallet-asset-[1-9][0-9]*'
+      timeout: 5000
+- scrollUntilVisible:
+      timeout: 90000
+      element:
+          text: '.*Showing recent trades.*|No trades yet\.'
+- tapOn: Assets
+- scrollUntilVisible:
+      direction: UP
+      element:
+          id: 'wallet-asset-[1-9][0-9]*'
+
+# The chart, at the top of the list, opens with its four windows and shuts again. Its door has no
+# size until the account's history has loaded — on a slow device that read alone can take
+# the better part of a minute, so the step carries the same patience as the wallet's first read.
+- scrollUntilVisible:
+      direction: UP
+      element:
+          id: lite-chart-toggle
+      timeout: 60000
+- tapOn:
+      id: lite-chart-toggle
+- assertVisible: 24H
+- assertVisible: 1W
+- assertVisible: 1M
+- assertVisible: 3M
+- tapOn:
+      id: lite-chart-toggle
+- extendedWaitUntil:
+      notVisible: 24H
+      timeout: 5000
+
+# The switcher lists the account and is the way to another.
+- tapOn:
+      id: account-header-row
+- extendedWaitUntil:
+      visible:
+          id: account-sheet
+      timeout: 10000
+- assertVisible:
+      id: 'account-sheet-row-5HiFDV.*'
+- tapOn:
+      id: account-sheet-add
+- extendedWaitUntil:
+      visible:
+          id: AddAccountTitle
+      timeout: 10000
+- assertNotVisible:
+      id: account-sheet
+- tapOn:
+      id: add-option-watch
+- extendedWaitUntil:
+      visible:
+          id: account-sheet-watch-address
+      timeout: 10000
+- waitForAnimationToEnd:
+      timeout: 3000
+- tapOn:
+      id: account-sheet-watch-address
+- inputText: '5FRYKhbmfXPDoHdUUDMx27E3HuMvAzwjzFMMq3rNurUhAyS9'
+- extendedWaitUntil:
+      visible:
+          id: account-sheet-watch-address-card
+      timeout: 5000
+- tapOn:
+      id: account-sheet-watch-submit
+- extendedWaitUntil:
+      visible:
+          id: AccountDetailsTitle
+      timeout: 15000
+- waitForAnimationToEnd:
+      timeout: 2000
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: AccountDetailsTitle
+      timeout: 10000
+
+- tapOn:
+      id: wallet-send-button
+- extendedWaitUntil:
+      visible:
+          id: SendTitle
+      timeout: 10000
+# The page opens into typing: the address field takes the keys once the page has slid in.
+- waitForAnimationToEnd:
+      timeout: 3000
+
+# One character off: refused where it is typed.
+- inputText: '5FRYKhbmfXPDoHdUUDMx27E3HuMvAzwjzFMMq3rNurUhAyS8'
+- extendedWaitUntil:
+      visible: 'Not a valid address.'
+      timeout: 5000
+
+# The right character: the sender's own address, flagged.
+- eraseText: 1
+- inputText: '9'
+- extendedWaitUntil:
+      visible:
+          id: send-self-notice
+      timeout: 5000
+- assertVisible:
+      id: send-recipient-card
+
+# A tap on the card takes the address back; the phone's accounts are a tap away, the sender left out.
+- tapOn:
+      id: send-recipient-card
+- extendedWaitUntil:
+      notVisible:
+          id: send-recipient-card
+      timeout: 5000
+- tapOn:
+      id: send-my-accounts
+- extendedWaitUntil:
+      visible:
+          id: 'pick-account-5HiFDV.*'
+      timeout: 5000
+- assertNotVisible:
+      id: 'pick-account-5FRYK.*'
+- tapOn:
+      id: 'pick-account-5HiFDV.*'
+- extendedWaitUntil:
+      visible:
+          id: send-recipient-card
+      timeout: 5000
+- assertNotVisible:
+      id: send-self-notice
+
+# A watch account cannot send: the fault stands in the slider's place, and there is nothing to price.
+- extendedWaitUntil:
+      visible:
+          id: send-issue
+          text: 'Watch-only account'
+      timeout: 120000
+- assertNotVisible:
+      id: send-confirm-slider
+- assertNotVisible:
+      id: send-share-25
+- assertVisible:
+      id: send-details
+      enabled: false
+
+# No amount cures it.
+- tapOn:
+      id: send-key-1
+- tapOn:
+      id: send-key-point
+- tapOn:
+      id: send-key-5
+- assertVisible:
+      id: send-amount
+      text: '1.5'
+- assertVisible:
+      id: send-issue
+      text: 'Watch-only account'
+- assertNotVisible:
+      id: send-confirm-slider
+- assertNotVisible:
+      id: send-share-25
+- assertVisible:
+      id: send-details
+      enabled: false
+
+# Its tap is the way out: another account, in the switcher.
+- tapOn:
+      id: send-issue
+- extendedWaitUntil:
+      visible:
+          id: account-sheet
+      timeout: 10000
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible:
+          id: account-sheet
+      timeout: 5000
+
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: SendTitle
+      timeout: 10000

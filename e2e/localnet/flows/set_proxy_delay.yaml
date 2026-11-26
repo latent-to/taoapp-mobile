@@ -1,0 +1,20 @@
+# Custom delay, typed in its sheet: the number pad replaces what the stepper starts with.
+appId: ${APP_ID}
+---
+- tapOn:
+      id: operation-delay
+- tapOn:
+      id: operation-delay-custom
+- tapOn:
+      id: operation-delay-blocks-input
+- eraseText: 6
+- inputText: ${DELAY}
+- tapOn:
+      id: operation-delay-done
+- extendedWaitUntil:
+      notVisible:
+          id: operation-delay-done
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- assertVisible:
+      id: operation-delay
+      text: .*${DELAY}.*

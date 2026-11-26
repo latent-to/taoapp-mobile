@@ -1,0 +1,19 @@
+# On Wallet: the sheet has read its list (the account kept is in it) and the gone one is not.
+appId: ${APP_ID}
+---
+- tapOn:
+      id: account-header-row
+- extendedWaitUntil:
+      visible:
+          id: account-sheet-row-${KEPT}
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      notVisible:
+          id: account-sheet-row-${ADDRESS}
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible:
+          id: account-sheet
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

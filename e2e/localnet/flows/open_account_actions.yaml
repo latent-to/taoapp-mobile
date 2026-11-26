@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+---
+# An account's actions sheet, as the extension opens its account menu: More → Manage accounts →
+# the account (by name, or the active one).
+- runFlow:
+      when:
+          true: ${typeof ON_WALLET === 'undefined'}
+      file: close_page.yaml
+- tapOn:
+      id: MoreTab
+- runFlow:
+      when:
+          true: ${typeof ON_WALLET === 'undefined'}
+      commands:
+          - tapOn:
+                id: MoreTab
+- tapOn:
+      id: manage-accounts-door
+- extendedWaitUntil:
+      visible:
+          id: AccountsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- scrollUntilVisible:
+      element:
+          id: 'account-row-.*'
+          text: ${LABEL_PATTERN}
+      direction: DOWN
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: 'account-row-.*'
+      text: ${LABEL_PATTERN}

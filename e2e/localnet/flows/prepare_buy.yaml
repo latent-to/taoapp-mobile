@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+---
+- tapOn:
+      id: swap-amount-source
+- runFlow:
+      file: type_amount.yaml
+      env:
+          KEYPAD: swap
+- assertVisible:
+      id: swap-amount-source
+      text: ${AMOUNT}
+# Blur the native keypad by tapping a product label, keeping the entered rao.
+- tapOn: You pay
+# A localnet has no TAO.app recommended validator, and its list comes from the chain. A hotkey
+# is typed in only where that list failed or is empty (`manualHotkeyReason`).
+- tapOn:
+      id: swap-dest-validator-row
+- tapOn:
+      id: swap-validator-row-${VALIDATOR}
+- assertVisible:
+      id: swap-amount-source
+      text: ${AMOUNT}
+- extendedWaitUntil:
+      visible:
+          id: 'swap-(confirm-slider|route-face)'
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

@@ -1,0 +1,67 @@
+appId: ${APP_ID}
+---
+# HOST is operation or pending. Resolution must show one of these two signing faces.
+- extendedWaitUntil:
+      visible:
+          id: ${HOST + '-(choose-route|sign)'}
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow:
+      when:
+          visible:
+              id: ${HOST + '-choose-route'}
+              text: Choose signer
+              enabled: true
+      commands:
+          - tapOn:
+                id: ${HOST + '-choose-route'}
+                text: Choose signer
+          - extendedWaitUntil:
+                visible:
+                    id: ${HOST + '-route-chooser'}
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - tapOn:
+                id: route-chooser-face-list
+          # Match the leaf signer, never an account mentioned earlier in the path.
+          # An unnamed signer means the account's own key, not the first available route.
+          - evalScript: >-
+                ${output.stepRouteSigner = typeof SIGNATORY_LABEL === 'undefined' || !SIGNATORY_LABEL
+                ? '^.+, with its own key[.].*'
+                : '^(' + SIGNATORY_LABEL + ', with its own key|(.+, )?through ' + SIGNATORY_LABEL + ', ((?!, through ).)*)[.].*'}
+          - extendedWaitUntil:
+                visible:
+                    id: ${HOST + '-route-chooser-row-chain-[0-9]+'}
+                    text: ${output.stepRouteSigner}
+                    enabled: true
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - tapOn:
+                id: ${HOST + '-route-chooser-row-chain-[0-9]+'}
+                text: ${output.stepRouteSigner}
+                enabled: true
+          # On iOS a row's state reads as text, and who really signed is read from the chain.
+          - runFlow:
+                file: expect_checked.yaml
+                env:
+                    ID: ${HOST + '-route-chooser-row-chain-[0-9]+'}
+                    IOS_TEXT: 'radio button, checked'
+          # A test's pick is for this signature only: no default left behind for the next flow.
+          - runFlow:
+                file: set_checked.yaml
+                env:
+                    ID: ${HOST + '-route-chooser-default'}
+                    # Its switch, not the row's centre: a (?) beside the label opens its help.
+                    TAP_ID: ${HOST + '-route-chooser-default-control'}
+                    CHECKED: 'false'
+                    IOS_CHECKED: '1'
+                    IOS_UNCHECKED: '0'
+                    IF_SHOWN: 'true'
+          # The primary, named by what it does ("Use once", "Use and save", …).
+          - tapOn:
+                id: ${HOST + '-route-chooser-use'}
+                enabled: true
+# A plain slide needs no choice. A chooser must return to an enabled slide before signing.
+- extendedWaitUntil:
+      visible:
+          id: ${HOST + '-sign'}
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

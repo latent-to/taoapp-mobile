@@ -1,0 +1,20 @@
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+      visible:
+          id: send-details
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: send-details
+- extendedWaitUntil:
+      visible: Network fee
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- assertVisible: ${FEE_PATTERN}
+- assertVisible: ${AMOUNT_PATTERN}
+- assertVisible: ${TOTAL_PATTERN}
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible: Network fee
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

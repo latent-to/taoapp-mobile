@@ -1,0 +1,17 @@
+# Right after a launch: App Lock lives in the keychain, which clearState does not reach: a simulator that ran
+#   the harness before opens locked, on the PIN the harness set.
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          visible:
+              id: app-lock-key-1
+      commands:
+          - runFlow:
+                file: enter_pin.yaml
+                env:
+                    PREFIX: app-lock
+          - extendedWaitUntil:
+                notVisible:
+                    id: app-lock-key-1
+                timeout: ${UI_SETTLE_TIMEOUT_MS}

@@ -1,0 +1,55 @@
+# Test: someone asks Savant from the market page and gets an answer on Savant's own page. Back returns
+# to where the question was asked.
+#
+# Runs against the live Savant service.
+
+appId: ${APP_ID}
+---
+- clearState
+- launchApp
+- runFlow: ../helpers/app_ready.yaml
+
+# A clean phone opens on the market, with Savant folded to its glyph. The glyph opens the field and
+# focuses it; the field lifts over the keyboard, and typing waits until it stands still.
+- extendedWaitUntil:
+      visible:
+          id: AskSavantOpen
+      timeout: 15000
+- tapOn:
+      id: AskSavantOpen
+# Focus comes when the unfold ends; typed before it, the keys reach whatever else holds focus
+# (on Android a space then presses a Metrics card). The ready questions are drawn only while
+# the field is focused, on both platforms.
+- extendedWaitUntil:
+      visible:
+          id: AskSavantSuggestions
+      timeout: 5000
+- waitForAnimationToEnd:
+      timeout: 3000
+- inputText: 'Hello Savant'
+- extendedWaitUntil:
+      visible: 'Hello Savant'
+      timeout: 5000
+- extendedWaitUntil:
+      visible:
+          id: AskSavantSendButton
+      timeout: 5000
+- tapOn:
+      id: AskSavantSendButton
+
+# The question lands on Savant's page, and the answer comes back. The page's greeting and the spinner
+# also carry Savant's name; only a finished answer can be copied.
+- extendedWaitUntil:
+      visible: 'YOU'
+      timeout: 10000
+- assertVisible: 'Hello Savant'
+- extendedWaitUntil:
+      visible: 'Copy answer'
+      timeout: 90000
+
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible: 'YOU'
+      timeout: 10000
+- assertVisible:
+      id: MarketTitle

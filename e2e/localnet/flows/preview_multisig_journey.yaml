@@ -1,0 +1,17 @@
+appId: ${APP_ID}
+---
+- evalScript: ${output.signatories = JSON.parse(SIGNATORIES)}
+- evalScript: ${output.signatoryIndex = 0}
+- repeat:
+      while:
+          true: ${output.signatoryIndex < output.signatories.length}
+      commands:
+          - runFlow:
+                file: add_multisig_signatory.yaml
+                env:
+                    SIGNATORY: ${output.signatories[output.signatoryIndex]}
+          - evalScript: ${output.signatoryIndex = output.signatoryIndex + 1}
+- runFlow:
+      file: preview_multisig.yaml
+      env:
+          SIGNATORY_COUNT: ${String(output.signatories.length)}

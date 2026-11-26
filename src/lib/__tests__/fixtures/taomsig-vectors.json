@@ -1,0 +1,65 @@
+{
+    "ours": {
+        "address": "5DjYJStmdZ2rcqXbXGX7TW85JsrW6uG4y9MUcLq2BoPMpRA7",
+        "share": "taomsig:v1:5DjYJStmdZ2rcqXbXGX7TW85JsrW6uG4y9MUcLq2BoPMpRA7:04mWOfUXKkFexAfYpvLuWQx9yFsetkeTRzxrGbghVUGVDQLJ359UYFdnLg8fJ5lbA0Kl0mxDZbOnchAwcPAL0t5BofGtjnaw0P5zNjRe9M5ps4XstF855TCJb1PW/xmXzHYY4xj8EuaRaz9ool6nZ2XxC7csq6M/1qyOxjP6sa17HOCyeEEXhzNNONdJdARKBSE1N8zK/MpEIgFf/cqK952AcGjMQfBUFrSgFVsHy6l2bcze5rLIqFrRQokAlWPs+xxdYQqYnDfgIRrfCiw+5Sekri5baPBjFZrWLj2nqzkO70Nyx47Ikrsni5ZBGsPiohVLTtAY3VCwJdtvvq9rSt7GZ9gfv6WVNOR7CAvqXkBBXuN61Ed27VnFZqfDJY3S3eMDggqDqKx+038Nsuxad0yro7Uw3cMLklbcFqHKrBC/EKGBF8maLR4DoqtOx0putCteic64",
+        "passphrase": "mobile passphrase",
+        "config": {
+            "version": 1,
+            "genesisHash": "0x2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f",
+            "signatories": [
+                "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+                "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty",
+                "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+            ],
+            "threshold": 2,
+            "label": "Treasury"
+        },
+        "openedByExtension": {
+            "version": 1,
+            "genesisHash": "0x2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f",
+            "signatories": [
+                "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+                "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty",
+                "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+            ],
+            "threshold": 2,
+            "label": "Treasury",
+            "multisigAddress": "5DjYJStmdZ2rcqXbXGX7TW85JsrW6uG4y9MUcLq2BoPMpRA7"
+        }
+    },
+    "theirs": {
+        "address": "5DjYJStmdZ2rcqXbXGX7TW85JsrW6uG4y9MUcLq2BoPMpRA7",
+        "share": "taomsig:v1:5DjYJStmdZ2rcqXbXGX7TW85JsrW6uG4y9MUcLq2BoPMpRA7:N93ZWaS3ItMy+sqip/8r6nHGvaz/SVzI9bk06l1dIBUz/2pw2aNLaLd4WD66QCpGMQkc3Khg55FYixdBnLsdIDD3iz3Xgg+/bCyG+iSXxp0O9VSo/u9/SM3RSxRMub22LPUICiXCUiFGqefmqvgwSEltuqH/m+6pUY3rhU4lD+JK0hztyrQvo8fn4ClCW/ZALq+L8y9NZsxoywI4Kf0OI0TEZbCIazZQuDc4f4X8PPOV63GoiOeHicxyx53TFwyALVQ/QYhtZbYooPr+7m997vcOmpEKpUAPLFkYsdAUmiWTVb8J1CGlv5rnlPd7h9aW1RUpSbsyLyoYmB/nUbdNQN7hEtAuFvzHPFGT8sSYu70DUCWghWWU6WD8ugchwoRsVV2bQbHgNv2Z/qfUBJMcIT6nGRSZv0L8zHSnbj9MzbfsaJPVmAb8eKGciIjNO5WYHYrqrsvUQqiUrTQwYhxPu3rT+BertcyRDrrplfB6TA1vAZdgvIetQ8tlaS7KCkuL2pyyjKM5pDVNQfsHMC/tBDJa7T/GuLoULtEtdRBDKizVgNYPfE4nO9F5d8vSvsvFK97YzgYNSHUS5gpOsykW8+aE7U0OGoQmyb+AUrxd1RxljLxwJXSzh8o2JFEWArnVuwobO/WXsRSorXpDW2iT4YkAcf4pLGrln1fSMQ4hBNEQtqETQqlb7wjDd5oU4dLALQUwNHj3B34xNUOEFA7jT5N9KU+la1bGzXD8HnE9ETBE/3y+ZLjXISBsb6W942YUk/Ofm3cb2xpPpNck3qqkN18YNQc16xebELJ79/4ILqyiw0at0Axm1MRlz4DXrSUVX7dbibss21cde2IARwU5Zmz43bSObGjzJq3dKhGi7JxxC27bOudqyqi7wtrwN6V8OFVMtuwKPtENjt9GKHi77AhuVRQodpxJtFJzVyTuGTNjRSirTTbjeK2j966fn8pJrMMArw8s06X/4H/rCiGHi+/ORuWUCA==",
+        "passphrase": "extension passphrase",
+        "config": {
+            "version": 1,
+            "genesisHash": "0x2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f2f",
+            "signatories": [
+                "5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY",
+                "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty",
+                "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+            ],
+            "threshold": 2,
+            "label": "From the extension",
+            "linkedPureProxies": [
+                {
+                    "address": "5FVZEiUuLZaLDDqzSnF3EAYVEkEGwk6uzcDVVGVPNpKdZHg6",
+                    "label": "Vault",
+                    "meta": {
+                        "spawner": "5DjYJStmdZ2rcqXbXGX7TW85JsrW6uG4y9MUcLq2BoPMpRA7",
+                        "proxyType": "Any",
+                        "spawnerIndex": 0,
+                        "creationHeight": 8224697,
+                        "creationExtrinsicIndex": 6
+                    },
+                    "proxyType": "Any",
+                    "delay": 0
+                }
+            ],
+            "pendingCallData": {
+                "0x011060d72018b1f4d0c5c99f024c57e93febf67b0d3dfaed51252997bbbccf5d": "0x0000041234"
+            }
+        }
+    },
+    "note": "Compatibility vectors (S6 D11): theirs made by the extension (wallet-tao-app src/background/multisig-sharing.ts encryptMultisigSetup), ours made by this app and opened by the extension (openedByExtension)."
+}

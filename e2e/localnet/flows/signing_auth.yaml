@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+---
+# Confirm-transactions is a preference. With PIN confirmation on, WalletContext opens this
+# existing FreshAuthOverlay after the signing gesture. Any's first gesture opens RedGrant
+# instead; its second gesture reaches this overlay. No signing protection is disabled.
+- extendedWaitUntil:
+      visible:
+          id: fresh-auth-key-1
+      timeout: ${SYSTEM_ALERT_WAIT_MS}
+      optional: true
+- runFlow:
+      when:
+          visible:
+              id: fresh-auth-key-1
+      commands:
+          - runFlow:
+                file: enter_pin.yaml
+                env:
+                    PREFIX: fresh-auth
+          - extendedWaitUntil:
+                notVisible:
+                    id: fresh-auth-key-1
+                timeout: ${UI_SETTLE_TIMEOUT_MS}

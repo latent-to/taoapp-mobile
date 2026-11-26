@@ -1,0 +1,13 @@
+# Right after the app copies, Android raises its own preview of the clip over the foot of the
+# screen for a few seconds, with Share and Send to nearby device (`clipboard_ui`): a tap at the
+# foot lands on them. iOS raises nothing. The preview leaves by itself, as a toast does.
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          platform: Android
+      commands:
+          - extendedWaitUntil:
+                notVisible:
+                    id: com.android.systemui:id/clipboard_ui
+                timeout: ${UI_SETTLE_TIMEOUT_MS}

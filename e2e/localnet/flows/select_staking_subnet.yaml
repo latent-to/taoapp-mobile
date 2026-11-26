@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+---
+- tapOn:
+      id: swap-side-pill-${SIDE}
+- extendedWaitUntil:
+      visible:
+          id: swap-picker-search
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: swap-picker-search
+- inputText: ${NETUID}
+# The keyboard rises at once and the sheet lifts above it a moment later: until then the row stands
+# behind the keyboard, listed but not on screen, and a tap there lands on a key. The keyboard's own
+# search key puts it away (Maestro's hideKeyboard cannot here), and the sheet settles before the row
+# is looked for.
+- pressKey: Enter
+- waitForAnimationToEnd:
+      timeout: 5000
+- scrollUntilVisible:
+      element:
+          id: ${'swap-picker-row-(low-liq-)?' + NETUID}
+      direction: DOWN
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: ${'swap-picker-row-(low-liq-)?' + NETUID}
+# The picker has closed once its search field is gone. Its loupe (`swap-picker-search`) left the
+# moment the field opened, so waiting on the loupe passed at once, with the picker still open.
+- extendedWaitUntil:
+      notVisible:
+          id: swap-picker-search-field
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

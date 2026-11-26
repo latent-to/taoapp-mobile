@@ -1,0 +1,13 @@
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          true: ${typeof ADVANCED_ON === 'undefined'}
+      file: enable_advanced_controls.yaml
+- tapOn:
+      id: SwapTab
+- extendedWaitUntil:
+      visible:
+          id: swap-side-pill-source
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

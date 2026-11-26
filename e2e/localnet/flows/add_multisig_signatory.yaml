@@ -1,0 +1,22 @@
+appId: ${APP_ID}
+---
+- tapOn:
+      id: multisig-signatory
+- inputText: ${SIGNATORY}
+# A valid address turns the field's icons into its "+" (Add signatory).
+- tapOn:
+      id: multisig-signatory-add
+# The entry keeps focus for another signatory, its keyboard over the name field below. A static
+# label takes the tap and dismisses it: the first stands until the list pushes it away, the other
+# only from two signatories.
+# Until it has gone: a tap right after the "+" sometimes takes no effect (seen in 2 of 5 runs).
+- retry:
+      maxRetries: 4
+      commands:
+          - tapOn: 'Signatories|Approvals needed'
+          # A key of the keyboard: the space bar has no such text.
+          - extendedWaitUntil:
+                notVisible: 'q'
+                timeout: 1500
+- assertVisible:
+      id: multisig-remove-${SIGNATORY}

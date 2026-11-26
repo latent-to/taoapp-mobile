@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+---
+- tapOn:
+      id: pending-paste-call
+- inputText: ${CALL_DATA}
+# This single-line call-data field blurs on its native return key.
+- pressKey: Enter
+- tapOn:
+      id: pending-keep-call
+- extendedWaitUntil:
+      visible: 'This is not the call this item names.'
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

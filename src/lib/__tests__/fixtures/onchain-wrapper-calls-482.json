@@ -1,0 +1,157 @@
+{
+    "network": "testnet",
+    "genesis": "0x8f9cf856bf558a14440e75569c9e58594757048d7b3a84b5d25f6bd978263105",
+    "spec": 482,
+    "capturedAt": "2026-10-22T08:57:10.000Z",
+    "records": [
+        {
+            "name": "Multisig.as_multi opening, wrapping a proxy call",
+            "method": {
+                "moduleName": "Multisig",
+                "callName": "as_multi",
+                "args": {
+                    "threshold": 2,
+                    "other_signatories": [
+                        "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48",
+                        "0xd43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d"
+                    ],
+                    "maybe_timepoint": null,
+                    "call": {
+                        "moduleName": "Proxy",
+                        "callName": "proxy",
+                        "args": {
+                            "real": "0xd43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d",
+                            "force_proxy_type": "Staking",
+                            "call": {
+                                "moduleName": "SubtensorModule",
+                                "callName": "add_stake",
+                                "args": {
+                                    "hotkey": "0x44966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826",
+                                    "netuid": "3",
+                                    "amount_staked": "1000"
+                                }
+                            }
+                        }
+                    },
+                    "max_weight": {
+                        "ref_time": "0",
+                        "proof_size": "0"
+                    }
+                }
+            },
+            "callHex": "0x0d010200088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d00100000d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d0108070244966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f8260300e8030000000000000000",
+            "block": 8276420,
+            "extIndex": 8,
+            "blockHash": "0x49b4e4e9896e99de092963ab9746ee14f802380756ca50839cf655219385d1eb"
+        },
+        {
+            "name": "Multisig.cancel_as_multi of that opening",
+            "method": {
+                "moduleName": "Multisig",
+                "callName": "cancel_as_multi",
+                "args": {
+                    "threshold": 2,
+                    "other_signatories": [
+                        "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48",
+                        "0xd43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d"
+                    ],
+                    "timepoint": {
+                        "height": "8276420",
+                        "index": 8
+                    },
+                    "call_hash": "0x46a3ecbec5ad1df4d9ce726c4e493cf83d58408f93d40f4f6acfac438a488712"
+                }
+            },
+            "callHex": "0x0d030200088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27dc4497e000800000046a3ecbec5ad1df4d9ce726c4e493cf83d58408f93d40f4f6acfac438a488712",
+            "block": 8276425,
+            "extIndex": 6,
+            "blockHash": "0xf3fa8fa3de4ee56d01ef42873835662ade9d57eb6ec83577c45343f4d6c95e5d"
+        },
+        {
+            "name": "Proxy.proxy wrapping a Multisig.as_multi opening",
+            "method": {
+                "moduleName": "Proxy",
+                "callName": "proxy",
+                "args": {
+                    "real": "0x44966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826",
+                    "force_proxy_type": null,
+                    "call": {
+                        "moduleName": "Multisig",
+                        "callName": "as_multi",
+                        "args": {
+                            "threshold": 2,
+                            "other_signatories": [
+                                "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48",
+                                "0xd43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d"
+                            ],
+                            "maybe_timepoint": null,
+                            "call": {
+                                "moduleName": "System",
+                                "callName": "remark",
+                                "args": {
+                                    "remark": "0x73302070726f78696564206f70656e696e67"
+                                }
+                            },
+                            "max_weight": {
+                                "ref_time": "0",
+                                "proof_size": "0"
+                            }
+                        }
+                    }
+                }
+            },
+            "callHex": "0x10000044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826000d010200088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d0000004873302070726f78696564206f70656e696e670000",
+            "block": 8276448,
+            "extIndex": 7,
+            "blockHash": "0x08e8d10b3bca61148ff8b6fa86b773ad9740dc3d47e0aa2a26028af1d19e4c1d",
+            "extrinsic": "0xa50384003aa1b4a211a2c2689450867d8c898a07beb6e0319be1abd959245f6b2aada01801f8cfad506c3dc8e63d4a8c0df2bc57ed8cbff0f25a44994cb6aa972e1fa41c77afc5d7834e8820f5b53517c6277e6650294ce024416dce5daa5f938721f4338cd50100000110000044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826000d010200088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d0000004873302070726f78696564206f70656e696e670000"
+        },
+        {
+            "name": "Utility.batch_all wrapping a proxied Multisig.as_multi opening",
+            "method": {
+                "moduleName": "Utility",
+                "callName": "batch_all",
+                "args": {
+                    "calls": [
+                        {
+                            "moduleName": "Proxy",
+                            "callName": "proxy",
+                            "args": {
+                                "real": "0x44966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826",
+                                "force_proxy_type": null,
+                                "call": {
+                                    "moduleName": "Multisig",
+                                    "callName": "as_multi",
+                                    "args": {
+                                        "threshold": 2,
+                                        "other_signatories": [
+                                            "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48",
+                                            "0xd43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d"
+                                        ],
+                                        "maybe_timepoint": null,
+                                        "call": {
+                                            "moduleName": "System",
+                                            "callName": "remark",
+                                            "args": {
+                                                "remark": "0x73302062617463686564206f70656e696e67"
+                                            }
+                                        },
+                                        "max_weight": {
+                                            "ref_time": "0",
+                                            "proof_size": "0"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    ]
+                }
+            },
+            "callHex": "0x0b020410000044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826000d010200088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d0000004873302062617463686564206f70656e696e670000",
+            "block": 8276454,
+            "extIndex": 6,
+            "blockHash": "0x9da69e7685d00b9b32759a2140a729e228253edd4d0047904f0e0e8f0058309c",
+            "extrinsic": "0xb10384003aa1b4a211a2c2689450867d8c898a07beb6e0319be1abd959245f6b2aada018018898b9dacfc3c0e05054069958a0a2ed2090c44ac537ebc851763aba8c0bc116096980cb9a7458e18c7c9847e6ad55f9b1b7ea6e03f3f169b88dfbc8badd9e8635020400010b020410000044966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826000d010200088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d0000004873302062617463686564206f70656e696e670000"
+        }
+    ]
+}

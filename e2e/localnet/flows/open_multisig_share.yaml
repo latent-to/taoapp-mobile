@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+---
+# From its Account details: ⋯ once the page is read, then Share setup in its actions.
+- extendedWaitUntil:
+      visible:
+          id: account-details-head
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: account-details-actions
+- tapOn:
+      id: account-action-share-setup
+- extendedWaitUntil:
+      visible:
+          id: MultisigShareTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

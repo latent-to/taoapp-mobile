@@ -1,0 +1,23 @@
+appId: ${APP_ID}
+---
+# ENABLED: 'true' waits for a signable transfer; 'false' for the insufficient-funds fault.
+- runFlow:
+      when:
+          true: ${ENABLED === 'true'}
+      commands:
+          - extendedWaitUntil:
+                visible:
+                    id: send-confirm-slider
+                    enabled: true
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow:
+      when:
+          true: ${ENABLED === 'false'}
+      commands:
+          - extendedWaitUntil:
+                visible:
+                    id: send-issue
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - assertVisible: Not enough TAO
+          - assertNotVisible:
+                id: send-confirm-slider

@@ -1,0 +1,19 @@
+appId: ${APP_ID}
+---
+# Nothing waits: the More hub draws no door to Pending.
+- runFlow:
+      when:
+          true: ${typeof ON_WALLET === 'undefined'}
+      file: close_page.yaml
+- tapOn:
+      id: MoreTab
+- tapOn:
+      id: MoreTab
+- extendedWaitUntil:
+      visible:
+          id: MoreTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      notVisible:
+          id: pending-door
+      timeout: ${TIMEOUT_MS}

@@ -1,0 +1,35 @@
+# The accounts a test starts with: the localnet's own dev accounts, switched on in the app —
+# Developer mode, the node of one's own, then each dev account's row. All in one driver run.
+appId: ${APP_ID}
+---
+- evalScript: ${output.accounts = JSON.parse(ACCOUNTS)}
+- runFlow: enable_developer_mode.yaml
+# Saving the endpoint is retried whole, as dev_accounts_journey does.
+- retry:
+      maxRetries: 4
+      commands:
+          - runFlow: switch_to_custom_endpoint.yaml
+- runFlow: open_dev_accounts.yaml
+- evalScript: ${output.accountIndex = 0}
+- repeat:
+      while:
+          true: ${output.accountIndex < output.accounts.length}
+      commands:
+          - runFlow:
+                file: switch_on_dev_account.yaml
+                env:
+                    ROW_ID: ${'dev-account-' + output.accounts[output.accountIndex].name}
+          - evalScript: ${output.accountIndex = output.accountIndex + 1}
+- runFlow: return_to_wallet.yaml
+- evalScript: ${output.accountIndex = 0}
+- repeat:
+      while:
+          true: ${output.accountIndex < output.accounts.length}
+      commands:
+          - runFlow:
+                file: expect_account_label.yaml
+                env:
+                    ADDRESS: ${output.accounts[output.accountIndex].address}
+                    LABEL_PATTERN: ${output.accounts[output.accountIndex].label + '(, .+)?'}
+                    ON_WALLET: 'true'
+          - evalScript: ${output.accountIndex = output.accountIndex + 1}

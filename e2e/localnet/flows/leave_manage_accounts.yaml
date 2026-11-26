@@ -1,0 +1,15 @@
+# Manage accounts stands over More: back to it, then the Wallet tab.
+appId: ${APP_ID}
+---
+- waitForAnimationToEnd:
+      timeout: 2000
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: AccountsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      visible:
+          id: MoreTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow: open_wallet_tab.yaml

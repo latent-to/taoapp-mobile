@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+---
+- tapOn:
+      id: multisig-create
+# As in the extension, the new multisig's own page opens; back from it is the wallet.
+- extendedWaitUntil:
+      visible:
+          id: AccountDetailsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# The title is there while the page still slides in, and a Back in that moment does nothing.
+- waitForAnimationToEnd:
+      timeout: 2000
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: AccountDetailsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      visible:
+          id: account-header-row
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

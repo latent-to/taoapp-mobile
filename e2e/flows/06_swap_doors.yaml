@@ -1,0 +1,130 @@
+# Test: someone watching an address reaches a swap by every door: the wallet, a subnet's Buy and Sell,
+# and the Swap tab's own pickers. Each lands with the right sides, and a watch account never signs.
+#
+# Runs against Finney's backend, where SN64 is called Chutes.
+#
+# Known gap: no flow here runs a trade from the wallet's door with an account that can sign.
+
+appId: ${APP_ID}
+---
+- clearState
+- launchApp
+- runFlow: ../helpers/app_ready.yaml
+- runFlow: ../helpers/add_watch_account.yaml
+
+# The wallet's door. Nothing typed, and already the fault says why this account cannot sign: no amount
+# would cure it, so neither the shares nor the slider stand there. A first look at an account loads
+# it in full before the wallet shows, which has taken over a minute. Until the read of who can sign for
+# it has answered, the fault says the route could not be read, and the app asks again.
+- extendedWaitUntil:
+      visible:
+          id: wallet-swap-button
+      timeout: 120000
+- tapOn:
+      id: wallet-swap-button
+- extendedWaitUntil:
+      visible:
+          id: swap-shares-fault
+          text: 'Watch-only account'
+      timeout: 120000
+- assertNotVisible:
+      id: swap-share-25
+- assertNotVisible:
+      id: swap-confirm-slider
+
+# A subnet's Buy: it stands on the receiving side.
+- tapOn:
+      id: SubnetsTab
+- extendedWaitUntil:
+      visible:
+          id: subnet-row-0
+      timeout: 30000
+- tapOn:
+      id: search-input
+- inputText: 'Chutes'
+- extendedWaitUntil:
+      visible:
+          id: subnet-row-0
+          text: '.*Chutes.*'
+      timeout: 5000
+- hideKeyboard
+- tapOn:
+      id: subnet-row-0
+- scrollUntilVisible:
+      element:
+          id: subnet-detail-buy-button
+- tapOn:
+      id: subnet-detail-buy-button
+- extendedWaitUntil:
+      visible:
+          id: swap-side-pill-dest
+          text: '.*Chutes.*'
+      timeout: 20000
+- assertNotVisible:
+      id: swap-side-pill-source
+      text: '.*Chutes.*'
+
+# A subnet's Sell: on the paying side, TAO on the receiving one. The trip to Swap took the search with
+# it, even with the subnet's page over the list; any subnet does.
+- tapOn:
+      id: SubnetsTab
+- extendedWaitUntil:
+      visible:
+          id: subnet-row-1
+      timeout: 10000
+- assertVisible:
+      id: search-input
+- tapOn:
+      id: subnet-row-0
+- scrollUntilVisible:
+      element:
+          id: subnet-detail-sell-button
+- tapOn:
+      id: subnet-detail-sell-button
+- extendedWaitUntil:
+      visible:
+          id: swap-side-pill-dest
+          text: 'You receive: Available TAO'
+      timeout: 20000
+- assertNotVisible:
+      id: swap-side-pill-source
+      text: 'You pay: Available TAO'
+
+# Leaving the tab ended that trade: the next begins from TAO into Root, and its pills open once the
+# holdings the pickers sort by are in.
+- tapOn:
+      id: WalletTab
+- extendedWaitUntil:
+      visible:
+          id: wallet-swap-button
+      timeout: 10000
+- tapOn:
+      id: SwapTab
+- extendedWaitUntil:
+      visible:
+          id: swap-side-pill-dest
+          text: '.*Root.*'
+          enabled: true
+      timeout: 120000
+
+# The picker opens over the form. Closed, it leaves the choice alone.
+- tapOn:
+      id: swap-side-pill-dest
+- extendedWaitUntil:
+      visible: 'Select token'
+      timeout: 5000
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible: 'Select token'
+      timeout: 5000
+- assertVisible:
+      id: swap-side-pill-dest
+      text: '.*Root.*'
+
+# Searched by name, a row brings the subnet back to the form.
+- runFlow: ../helpers/swap_pick_chutes.yaml
+- assertNotVisible: 'Select token'
+- assertVisible:
+      id: swap-shares-fault
+      text: 'Watch-only account'

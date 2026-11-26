@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+---
+# INTENDED DIFFERENCE: known calls have no hash-copy button. PendingScreen's row
+# id includes pendingItemKey's full on-chain hash, even for a decoded/known call.
+- extendedWaitUntil:
+      visible:
+          id: ${'pending-.*-ann:[^:]+:[^:]+:' + CALL_HASH + ':[0-9]+'}
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- assertNotVisible:
+      id: 'pending-.*-(op|ann):.*'
+      index: 1

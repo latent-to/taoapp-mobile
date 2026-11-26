@@ -1,0 +1,16 @@
+# Dismisses the alert iOS raises when the app changes its home-screen icon, if it stands. The
+# system draws it outside the hierarchy Maestro reads: only its window is there, and its one
+# button, OK, sits just under the middle of the screen.
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          visible:
+              id: SBTransientOverlayWindow
+      commands:
+          - tapOn:
+                point: '50%,58%'
+          - extendedWaitUntil:
+                notVisible:
+                    id: SBTransientOverlayWindow
+                timeout: ${UI_SETTLE_TIMEOUT_MS}

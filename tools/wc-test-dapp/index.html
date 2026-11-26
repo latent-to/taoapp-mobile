@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>WC Test dApp</title>
+        <link rel="stylesheet" href="/src/style.css" />
+    </head>
+    <body>
+        <main>
+            <header>
+                <h1>WC Test dApp</h1>
+                <p class="muted">
+                    A site that connects to TAOApp over WalletConnect (namespace
+                    <code>polkadot</code>) and asks it to sign.
+                </p>
+            </header>
+
+            <section id="result-card">
+                <h2>Result</h2>
+                <p id="result-status" class="muted">Nothing sent yet.</p>
+                <dl id="result-rows"></dl>
+            </section>
+
+            <section>
+                <h2>1 · Network</h2>
+                <div class="row">
+                    <select id="network">
+                        <option value="testnet">Testnet</option>
+                        <option value="finney">Finney</option>
+                    </select>
+                    <span id="chain" class="mono muted"></span>
+                </div>
+                <p id="api-status" class="muted">Not connected to the chain.</p>
+            </section>
+
+            <section>
+                <h2>2 · Connect</h2>
+                <div class="row">
+                    <button id="connect">Connect TAOApp</button>
+                    <button id="disconnect" class="secondary" disabled>Disconnect</button>
+                </div>
+                <label class="row"
+                    ><input type="checkbox" id="routed-capable" checked /> Take routed accounts
+                    (<code>taoapp_routedSigning</code>)</label
+                >
+                <div id="pairing" hidden>
+                    <canvas id="qr"></canvas>
+                    <div class="row">
+                        <button id="copy-uri" class="secondary">Copy URI</button>
+                        <a id="deep-link" class="button secondary" href="#">Open in TAOApp</a>
+                    </div>
+                    <p class="mono small" id="uri"></p>
+                </div>
+                <p id="session" class="muted">No session.</p>
+                <label class="row">
+                    Account
+                    <select id="account"></select>
+                </label>
+            </section>
+
+            <section>
+                <h2>3 · Sign a message</h2>
+                <textarea id="message" rows="3">Hello from the test dApp</textarea>
+                <div class="row">
+                    <button data-action="sign-text">Sign text</button>
+                    <button data-action="sign-siws">Sign in (SIWS)</button>
+                    <button data-action="sign-siws-other" class="secondary">
+                        SIWS for another domain
+                    </button>
+                </div>
+            </section>
+
+            <section>
+                <h2>4 · Sign a transaction</h2>
+                <div class="grid">
+                    <label>Destination / hotkey <input id="dest" class="mono" /></label>
+                    <label>Amount τ <input id="amount" value="0.001" /></label>
+                    <label>Netuid <input id="netuid" value="1" /></label>
+                    <label>Era (blocks) <input id="era" value="64" /></label>
+                    <label>Remark <input id="remark" value="hello from wc-test-dapp" /></label>
+                    <label>Raw call hex <input id="raw" class="mono" placeholder="0x…" /></label>
+                </div>
+                <label class="row"><input type="checkbox" id="submit" /> Submit to the chain</label>
+                <label class="row"
+                    ><input type="checkbox" id="shield-flag" /> Mark as a shielded inner (<code
+                        >shield: true</code
+                    >)</label
+                >
+                <div class="row wrap">
+                    <button data-action="tx-transfer">Transfer</button>
+                    <button data-action="tx-stake">Add stake</button>
+                    <button data-action="tx-batch">Batch (transfer + remark)</button>
+                    <button data-action="tx-proxy">Proxy-wrapped remark</button>
+                    <button data-action="tx-remark">Remark</button>
+                    <button data-action="tx-raw">Raw call</button>
+                </div>
+                <h3>Traps — TAOApp must refuse</h3>
+                <div class="row wrap">
+                    <button data-action="trap-genesis" class="danger">Wrong genesis</button>
+                    <button data-action="trap-immortal" class="danger">Immortal era</button>
+                    <button data-action="trap-stale" class="danger">Expired era</button>
+                    <button data-action="trap-mode1" class="danger">Metadata hash mode</button>
+                    <button data-action="trap-account" class="danger">Unconnected account</button>
+                    <button data-action="trap-spec" class="danger">Old runtime</button>
+                    <button data-action="trap-unreadable" class="danger">Unreadable call</button>
+                </div>
+            </section>
+
+            <section>
+                <h2>5 · MEV Shield</h2>
+                <div class="grid">
+                    <label
+                        >Shielded call
+                        <select id="mev-call">
+                            <option value="transfer">Transfer (destination, amount)</option>
+                            <option value="stake">Add stake (hotkey, netuid, amount)</option>
+                            <option value="remark">Remark</option>
+                        </select>
+                    </label>
+                    <label
+                        >Relay
+                        <input id="relay" value="/relay" />
+                    </label>
+                </div>
+                <p class="muted">
+                    Direct: TAOApp signs twice (inner, then the encrypted wrapper). Relay: once;
+                    <code>/relay</code> is the local Testnet relay on :8787.
+                </p>
+                <div class="row wrap">
+                    <button data-action="mev-direct">Direct shield</button>
+                    <button data-action="mev-relay">Via relay</button>
+                </div>
+            </section>
+
+            <section>
+                <h2>Log</h2>
+                <button id="clear-log" class="secondary">Clear</button>
+                <pre id="log"></pre>
+            </section>
+        </main>
+        <script type="module" src="/src/main.js"></script>
+    </body>
+</html>

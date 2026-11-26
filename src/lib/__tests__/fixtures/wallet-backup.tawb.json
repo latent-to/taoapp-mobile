@@ -1,0 +1,22 @@
+{
+    "format": "taoapp-wallet-backup",
+    "version": 1,
+    "createdAt": "2026-08-20T10:00:00.000Z",
+    "accountCount": 3,
+    "hint": "test vault",
+    "vault": {
+        "version": 1,
+        "updatedAt": "2026-08-20T10:00:00.000Z",
+        "kdf": {
+            "algorithm": "PBKDF2",
+            "hash": "SHA-256",
+            "iterations": 10000,
+            "salt": "+NfzM6XDt5KyCDLK1PkCFQ=="
+        },
+        "cipher": {
+            "algorithm": "AES-GCM",
+            "iv": "8WtjYOqJBWYZi+M8"
+        },
+        "ciphertext": "bfe+RP3ywdtCRKNKqcQkh9Kr/JtHelo3LcFKoj2NqfmNZvvmoSpxgmTs53CGBPkM4jQeHO+Kzjw2Q0RBxEzhoCg9T/xfwLK2vpYZZc5X4gnTiSGpWB+EIXmkFQL7ecOMAJOEhmT0Rx0HJvm8wnj6qzP3fC5ONSFpG1zlxPIpEza34oEBLL+v1PrdJXmi0LCGlz8/kkjEC5UK1wsRRhaJWKuxUA1bpJE1HT6uZwmMQgxJTZWpPBAsQKKdKMdWauXUbJEsuR1eove/UpVj+RWw2TezI0pZZV1UokdaRla6y2wQnsH4IVA8JPuIo17bXFyEl8PMIulYXicVNY63lFbSAuiG/Qows/VPfUPI62N98zJ5l9ZPkyirWjhCPywmylsviTuFRbxoF4Lr9JfiM1TfTd70RB5VbXIZ4tp5j9KP1pDMeDxWp03k7lje/IU72xdm7RPBq6bohbZFf6mhhuICfq8LVF6x4+6uOTvSfN95xYkx2jzVVzvIUJixHw1okwuq375mx8fcWKkpuKIzNWtVKrieTrx6P8jyUuaXEBkUQ/rnNOk6WCk2+c35yWUlF9aEBQhy6lfmaoBOxGo/6qOCocZIWQTyoNi7sKOOUJ8nq2uer7LbSMzn/igAUrX4u1VZwuquroJbdlOPoD9Odx0p/7kf+NXt/8+gzJY+81P+8fQ97RJ7be5DEjMQ6U3jW9RkjDeEJseYVrur4aPVTiwjJJ+pVrwa7RlsCqs864gqrVU2cur8RthQkRPUmeC82xG9uIMOl32nPEgusQg9P1Vz4TZp8FYQgR+88d4EX6xkQJyi7YigQNGdNWmq+HIr6AQcIODdVydx4zIiwi9jHldUvJXJvNmMrFx2z41wS7MeaYmUn+f/Lb8dYU9PKkeHT1gDnqn5Dj4fU4oBwdhwLDSjZHVYcY6jAgC1xhgLN5enDZvDLzvA3MJvgL7TKEeVCYqsIGA4Z399HrK48SCCRXGNaTdf5DEtfQyHO6X4IUAiM13A0Thsffj3lzrvNwLoMonvCxkvr+kpaBsAKxML8x0LEhhb2JJYhH4Tbn/3aQ0NqWi5zjeDDHY+ZlaXJxdp0CM5JGmdp8QZ8T6ClbholighqGpsDz99TRuR9Om4igrY3gfyD5+E64wfVuT2GX7KLOaxgPw2iSEs6AAOS1jIM7dj1RzSHR6ZzWC23tqjdli/nDfEBXQgXcN7+fGJGYdwrcyu1s/a/Ovap6wBOJljpSOhBT8fkJ4XNpCqa3/WXNJIsFTlzj5D4Nuoily0UeEcH8/I/kMPb747BnhhH7P4si/FWObwwMhk9YdnjfFRp/8DLvSt7zVedLRBNBhHB0Y9rBJSpfJq7z2IWvY="
+    }
+}

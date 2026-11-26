@@ -1,0 +1,39 @@
+appId: ${APP_ID}
+---
+# A count this flow does not handle must fail loudly, never pass with no assertions.
+- assertTrue:
+      condition: ${COUNT === '0' || COUNT === '1' || COUNT === '2'}
+      label: 'expect_pending_count handles COUNT 0..2'
+- runFlow:
+      when:
+          true: ${COUNT === '0'}
+      commands:
+          - extendedWaitUntil:
+                visible: 'Nothing waits for your accounts.'
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - assertNotVisible:
+                id: 'pending-.*-(op|ann):.*'
+- runFlow:
+      when:
+          true: ${COUNT === '1'}
+      commands:
+          - extendedWaitUntil:
+                visible:
+                    id: 'pending-.*-(op|ann):.*'
+                    index: 0
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - assertNotVisible:
+                id: 'pending-.*-(op|ann):.*'
+                index: 1
+- runFlow:
+      when:
+          true: ${COUNT === '2'}
+      commands:
+          - extendedWaitUntil:
+                visible:
+                    id: 'pending-.*-(op|ann):.*'
+                    index: 1
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+          - assertNotVisible:
+                id: 'pending-.*-(op|ann):.*'
+                index: 2

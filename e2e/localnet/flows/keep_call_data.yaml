@@ -1,0 +1,30 @@
+# The field still holds the refused text; the right call replaces it.
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          platform: iOS
+      commands:
+          - tapOn:
+                id: pending-paste-call
+          # Maestro erases 50 characters unless told; a call is longer.
+          - eraseText: 400
+# Android puts the caret where the tap lands, inside the refused text, and erasing stops there: the
+# tail of the refused call stayed after the new one. A person selects all and types over it.
+- runFlow:
+      when:
+          platform: Android
+      commands:
+          - longPressOn:
+                id: pending-paste-call
+          - tapOn: 'Select all'
+- inputText: ${CALL_DATA}
+# This single-line call-data field blurs on its native return key.
+- pressKey: Enter
+- tapOn:
+      id: pending-keep-call
+- extendedWaitUntil:
+      visible:
+          id: pending-action-execute(-.*)?
+          index: 0
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

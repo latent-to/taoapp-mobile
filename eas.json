@@ -1,0 +1,75 @@
+{
+    "cli": {
+        "version": "21.8.0",
+        "appVersionSource": "remote"
+    },
+    "build": {
+        "base": {
+            "node": "24.19.0",
+            "yarn": "1.22.22",
+            "env": {
+                "TAO_NETWORK": "finney"
+            },
+            "ios": {
+                "image": "macos-tahoe-26.6-xcode-27.2",
+                "env": {
+                    "APP_ATTEST_ENVIRONMENT": "production"
+                }
+            }
+        },
+        "development": {
+            "extends": "base",
+            "environment": "development",
+            "developmentClient": true,
+            "distribution": "internal",
+            "env": {
+                "APP_ENV": "development",
+                "TAO_NETWORK": "finney"
+            }
+        },
+        "development-simulator": {
+            "extends": "development",
+            "env": {
+                "TAO_NETWORK": "finney"
+            },
+            "ios": {
+                "simulator": true,
+                "env": {
+                    "APP_ATTEST_ENVIRONMENT": "development"
+                }
+            }
+        },
+        "preview": {
+            "extends": "base",
+            "environment": "development",
+            "distribution": "internal",
+            "env": {
+                "APP_ENV": "preview",
+                "TAO_NETWORK": "finney"
+            }
+        },
+        "production": {
+            "extends": "base",
+            "environment": "production",
+            "autoIncrement": true,
+            "env": {
+                "APP_ENV": "production",
+                "TAO_NETWORK": "finney"
+            }
+        },
+        "production-apk": {
+            "extends": "production",
+            "distribution": "internal",
+            "env": {
+                "TAO_NETWORK": "finney"
+            },
+            "android": {
+                "buildType": "apk",
+                "resourceClass": "large"
+            }
+        }
+    },
+    "submit": {
+        "production": {}
+    }
+}

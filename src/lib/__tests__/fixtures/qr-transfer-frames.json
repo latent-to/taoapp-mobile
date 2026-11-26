@@ -1,0 +1,34 @@
+{
+    "description": "QR transfer frames, produced by an independent Node oracle (crypto + Buffer). Shared verbatim by the browser extension and the mobile app.",
+    "cases": [
+        {
+            "name": "single frame",
+            "message": "{\"format\":\"taoapp-wallet-backup\",\"version\":1}",
+            "chunkBytes": 512,
+            "frames": [
+                "tawbqr:1:e9ccd2c7f761c07b5175e2ea0e42f2deeb228008ee168434d376365ce158bca2:1/1:45:eyJmb3JtYXQiOiJ0YW9hcHAtd2FsbGV0LWJhY2t1cCIsInZlcnNpb24iOjF9"
+            ]
+        },
+        {
+            "name": "multibyte character split across a frame boundary",
+            "message": "Stake τ — 100 αlpha 🌊 done",
+            "chunkBytes": 7,
+            "frames": [
+                "tawbqr:1:b1885643ff20e46e1ed5bd0bb30d566684200da0b593fd5ffbd60c8e7fc139cf:1/5:33:U3Rha2Ugzw==",
+                "tawbqr:1:b1885643ff20e46e1ed5bd0bb30d566684200da0b593fd5ffbd60c8e7fc139cf:2/5:33:hCDigJQgMQ==",
+                "tawbqr:1:b1885643ff20e46e1ed5bd0bb30d566684200da0b593fd5ffbd60c8e7fc139cf:3/5:33:MDAgzrFscA==",
+                "tawbqr:1:b1885643ff20e46e1ed5bd0bb30d566684200da0b593fd5ffbd60c8e7fc139cf:4/5:33:aGEg8J+Mig==",
+                "tawbqr:1:b1885643ff20e46e1ed5bd0bb30d566684200da0b593fd5ffbd60c8e7fc139cf:5/5:33:IGRvbmU="
+            ]
+        },
+        {
+            "name": "exact multiple of the chunk size",
+            "message": "0123456789abcdef0123456789ABCDEF",
+            "chunkBytes": 16,
+            "frames": [
+                "tawbqr:1:f02ae380606c48d62288560c09fd0afa283407e69fd9898e034869321740aabf:1/2:32:MDEyMzQ1Njc4OWFiY2RlZg==",
+                "tawbqr:1:f02ae380606c48d62288560c09fd0afa283407e69fd9898e034869321740aabf:2/2:32:MDEyMzQ1Njc4OUFCQ0RFRg=="
+            ]
+        }
+    ]
+}

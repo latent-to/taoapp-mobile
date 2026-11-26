@@ -1,0 +1,31 @@
+appId: ${APP_ID}
+---
+# With the item open.
+# The account it is signed as is named above the action.
+# The signer's line itself, not the same words anywhere on the page.
+- assertVisible:
+      id: pending-as-.*
+      text: ${'As ' + EXECUTOR_LABEL}
+- tapOn:
+      id: pending-action-execute-announcement
+- runFlow:
+      file: choose_step_route.yaml
+      env:
+          HOST: pending
+          SIGNATORY_LABEL: ${EXECUTOR_LABEL}
+- extendedWaitUntil:
+      visible:
+          id: pending-sign
+          enabled: true
+      timeout: ${FEE_TIMEOUT_MS}
+- runFlow:
+      file: swipe_confirm.yaml
+      env:
+          SLIDER: pending-sign
+# Mobile returns to the list, with no Done result dialog.
+# The list is in the tree under the item: the item leaving is the proof.
+- extendedWaitUntil:
+      notVisible:
+          id: PendingItemTitle
+      timeout: ${RESULT_TIMEOUT_MS}
+- runFlow: toast_gone.yaml

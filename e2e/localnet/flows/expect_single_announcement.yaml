@@ -1,0 +1,21 @@
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          true: ${ITEM_OPEN !== 'true'}
+      commands:
+          - runFlow:
+                file: expect_pending_count.yaml
+                env:
+                    COUNT: '1'
+          - assertVisible:
+                id: 'pending-.*-ann:.*'
+          - runFlow: open_pending_item.yaml
+# Mobile says Can run in ~… while it waits, then the head's READY, not Pending / Ready.
+- extendedWaitUntil:
+      visible: ${STATUS_PATTERN}
+      timeout: ${STATUS_TIMEOUT_MS}
+- assertVisible:
+      id: pending-action-withdraw
+- assertVisible:
+      id: pending-action-reject

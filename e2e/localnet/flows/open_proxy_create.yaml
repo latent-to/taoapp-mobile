@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+---
+- runFlow: open_add_account.yaml
+# Add account → Advanced → Add Proxy, then the way to the proxy or pure proxy.
+- tapOn:
+      id: add-option-add-proxy
+- extendedWaitUntil:
+      visible:
+          id: AddProxyTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: add-option-${OPTION}
+- extendedWaitUntil:
+      visible:
+          id: AccountOperationTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

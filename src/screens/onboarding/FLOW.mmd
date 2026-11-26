@@ -1,0 +1,67 @@
+flowchart TD
+    Portfolio["📱 **PortfolioScreen**<br/>(not connected)"]
+
+    Portfolio -->|"Tap Create New Wallet"| CreateIntro
+    Portfolio -->|"Tap Import Wallet"| ImportIntro
+    Portfolio -->|"Enter address"| ViewOnly["👁 **View-Only Mode**<br/>PortfolioScreen"]
+
+    subgraph modal ["🔐 WalletSetup Modal — WalletSetupNavigator"]
+        direction TB
+
+        CreateIntro["**CreateIntroScreen**<br/>'Create New Wallet'<br/>─────────────────<br/>• Label input<br/>• Non-custodial info<br/>• 12-word phrase info<br/>• Never share warning"]
+
+        SeedPhrase["**SeedPhraseScreen**<br/>'Your Seed Phrase'<br/>─────────────────<br/>• 12-word grid<br/>• Amber warning<br/>params: { pending }"]
+
+        SeedPhraseQuiz["**SeedPhraseQuizScreen**<br/>'Confirm Backup'<br/>─────────────────<br/>• 3 questions, 4 chips each<br/>• Progress bar<br/>• finalizeWalletCreation on pass<br/>params: { pending }"]
+
+        ImportIntro["**ImportIntroScreen**<br/>'Import Wallet'<br/>─────────────────<br/>• Label input<br/>• What you'll need<br/>• Trusted device warning"]
+
+        EnterSeedPhrase["**EnterSeedPhraseScreen**<br/>'Enter Seed Phrase'<br/>─────────────────<br/>• 12 / 24 word toggle<br/>• 2-col word grid<br/>• Paste handler<br/>params: { label }"]
+
+        WalletSuccessCreate["**WalletSuccessScreen**<br/>'Account created'<br/>─────────────────<br/>• Wallet label + address<br/>• View seed phrase link<br/>flow = 'create'"]
+
+        WalletSuccessImport["**WalletSuccessScreen**<br/>'Account imported'<br/>─────────────────<br/>• Wallet label + address<br/>flow = 'import'"]
+    end
+
+    CreateIntro -->|"Tap 'Create Wallet →'<br/>generateWalletPreview() → pending"| SeedPhrase
+    SeedPhrase -->|"Tap 'I've saved it safely →'"| SeedPhraseQuiz
+    SeedPhraseQuiz -->|"All 3 correct → Confirm<br/>finalizeWalletCreation(pending)"| WalletSuccessCreate
+
+    ImportIntro -->|"Tap 'Continue →'<br/>params: { label }"| EnterSeedPhrase
+    EnterSeedPhrase -->|"Valid mnemonic<br/>importInAppWallet(mnemonic, label)"| WalletSuccessImport
+
+    WalletSuccessCreate -->|"Tap 'Done'"| DismissCreate["✅ Dismiss modal<br/>→ Wallet tab, new account active"]
+    WalletSuccessImport -->|"Tap 'Done'"| DismissImport["✅ Dismiss modal<br/>→ Wallet tab, new account active"]
+
+    CreateIntro -->|"Tap X / Cancel"| DismissCancel["❌ Dismiss modal<br/>→ PortfolioScreen (not connected)"]
+    ImportIntro -->|"Tap X / Cancel"| DismissCancel
+
+    subgraph switching ["🔄 Multi-Wallet Switching"]
+        WalletSwitcher["**WalletSwitcher**<br/>Modal dropdown"]
+        SettingsWallets["⚙️ **Settings › Wallets**<br/>─────────────────<br/>• List all wallets<br/>• Switch / Rename / Delete"]
+    end
+
+    PortfolioConnected["📱 **PortfolioScreen**<br/>(connected)"]
+
+    PortfolioConnected -->|"Tap wallet selector"| WalletSwitcher
+    WalletSwitcher -->|"switchWallet(id)"| PortfolioConnected
+    PortfolioConnected -->|"Settings tab"| SettingsWallets
+    SettingsWallets -->|"Add Wallet"| CreateIntro
+
+    style modal fill:#1a1a2e,stroke:#7c3aed,stroke-width:2px,color:#e2e8f0
+    style switching fill:#1a1a2e,stroke:#0ea5e9,stroke-width:2px,color:#e2e8f0
+    style Portfolio fill:#1e293b,stroke:#475569,stroke-width:2px,color:#e2e8f0
+    style PortfolioConnected fill:#1e293b,stroke:#16a34a,stroke-width:2px,color:#e2e8f0
+    style ViewOnly fill:#1e293b,stroke:#475569,color:#94a3b8
+    style DismissCreate fill:#14532d,stroke:#16a34a,stroke-width:2px,color:#e2e8f0
+    style DismissImport fill:#14532d,stroke:#16a34a,stroke-width:2px,color:#e2e8f0
+    style DismissCancel fill:#450a0a,stroke:#dc2626,stroke-width:2px,color:#e2e8f0
+    style CreateIntro fill:#2d1b69,stroke:#7c3aed,color:#e2e8f0
+    style SeedPhrase fill:#2d1b69,stroke:#7c3aed,color:#e2e8f0
+    style SeedPhraseQuiz fill:#2d1b69,stroke:#7c3aed,color:#e2e8f0
+    style ImportIntro fill:#1e3a5f,stroke:#0ea5e9,color:#e2e8f0
+    style EnterSeedPhrase fill:#1e3a5f,stroke:#0ea5e9,color:#e2e8f0
+    style WalletSuccessCreate fill:#14532d,stroke:#22c55e,color:#e2e8f0
+    style WalletSuccessImport fill:#14532d,stroke:#22c55e,color:#e2e8f0
+    style WalletSwitcher fill:#1e293b,stroke:#0ea5e9,color:#e2e8f0
+    style SettingsWallets fill:#1e293b,stroke:#0ea5e9,color:#e2e8f0

@@ -1,0 +1,50 @@
+# Helper: from a phone with no accounts, add a watch account via the Add account page and return to
+# the wallet.
+appId: ${APP_ID}
+---
+- tapOn:
+      id: WalletTab
+- extendedWaitUntil:
+      visible: 'Your wallet starts here'
+      timeout: 10000
+- tapOn: 'Add account'
+- extendedWaitUntil:
+      visible:
+          id: AddAccountTitle
+      timeout: 10000
+- extendedWaitUntil:
+      visible:
+          id: add-option-watch
+      timeout: 10000
+- tapOn:
+      id: add-option-watch
+# The page slides in: its field is typed into once it is there and standing still, or the
+# typing is lost.
+- extendedWaitUntil:
+      visible:
+          id: account-sheet-watch-address
+      timeout: 10000
+- waitForAnimationToEnd:
+      timeout: 3000
+- tapOn:
+      id: account-sheet-watch-address
+- inputText: '5HiFDVNX4ivCJFt9RvgRCtQKmAPgAXGX8BRgX3XKqfY9fFve'
+# A whole, valid address becomes the account's card: the sign it was typed in whole.
+- extendedWaitUntil:
+      visible:
+          id: account-sheet-watch-address-card
+      timeout: 5000
+- tapOn:
+      id: account-sheet-watch-submit
+# Adding one account ends on its page, over the wallet; back from it is the wallet.
+- extendedWaitUntil:
+      visible:
+          id: AccountDetailsTitle
+      timeout: 15000
+- waitForAnimationToEnd:
+      timeout: 2000
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: AccountDetailsTitle
+      timeout: 15000

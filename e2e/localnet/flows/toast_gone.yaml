@@ -1,0 +1,31 @@
+# A toast stands over the top of the screen, the account header and Back included: a tap there
+# lands on it. "Confirming …" stays until the chain answers, then the verdict stays 8 s. A user
+# flicks it away; so does the test, once the verdict has replaced it.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+      visible:
+          id: toast-message
+      timeout: 5000
+      optional: true
+- extendedWaitUntil:
+      notVisible:
+          id: toast-message
+          text: 'Confirming.*'
+      # A swap has its own limit for the chain's answer; the rest answer sooner.
+      timeout: "${typeof RESULT_TIMEOUT_MS === 'undefined' ? UI_SETTLE_TIMEOUT_MS : RESULT_TIMEOUT_MS}"
+- runFlow:
+      when:
+          visible:
+              id: toast-message
+      commands:
+          - swipe:
+                from:
+                    id: toast-message
+                direction: LEFT
+                duration: 200
+                optional: true
+- extendedWaitUntil:
+      notVisible:
+          id: toast-message
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

@@ -1,0 +1,20 @@
+# Checks one dev account's row on the Dev accounts page, once the saved choice has loaded.
+appId: ${APP_ID}
+---
+- scrollUntilVisible:
+      element:
+          id: ${ROW_ID}
+      direction: DOWN
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      visible:
+          id: ${ROW_ID}
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: ${ROW_ID}
+- runFlow:
+      file: expect_checked.yaml
+      env:
+          ID: ${ROW_ID}
+          IOS_TEXT: 'checkbox, checked'

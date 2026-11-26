@@ -1,0 +1,7 @@
+appId: ${APP_ID}
+---
+# Changes take effect immediately; closing the native sheet replaces extension Apply.
+- tapOn:
+      id: sheet-close
+- assertNotVisible:
+      id: swap-usd-toggle

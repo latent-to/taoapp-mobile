@@ -1,0 +1,38 @@
+# What the cloud builder does not need. Paths are anchored: an unanchored `ios/` would
+# also drop `native/ios/`, the watch sources the build reads.
+#
+# A .easignore replaces .gitignore for the archive, so the secrets .gitignore keeps out
+# are named here too.
+node_modules/
+/ios/
+/android/
+/build-device/
+/build-device-release/
+/.expo/
+/.git/
+.env
+.env.*
+/.push-test.local.json
+/google-services.json
+/credentials.json
+*.keystore
+*.jks
+*.key
+*.pem
+*.p8
+*.p12
+*.mobileprovision
+
+# Local tooling and editor state, which .gitignore kept out of commits and nothing
+# in the build reads.
+/.claude/
+/.cursor/
+/.idea/
+/.superpowers/
+/dist/
+/web-build/
+.DS_Store
+*.log
+modules/*/android/build/
+modules/*/android/.cxx/
+modules/*/ios/build/

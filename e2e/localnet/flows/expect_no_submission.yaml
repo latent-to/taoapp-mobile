@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+---
+- assertNotVisible:
+      id: toast-message
+      text: '.*Operation submitted.*'
+- assertVisible:
+      id: SendTitle
+- assertVisible:
+      id: send-issue
+- assertVisible: Not enough TAO
+- assertNotVisible:
+      id: send-confirm-slider
+- assertNotVisible:
+      id: fresh-auth-key-1

@@ -1,0 +1,15 @@
+# Waits a moment for the alert iOS raises when the app changes its home-screen icon, and
+# dismisses it if it came. Android switches the icon by a launcher alias and asks nothing
+# (modules/android-shell), so there is nothing to wait for.
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          platform: iOS
+      commands:
+          - extendedWaitUntil:
+                visible:
+                    id: SBTransientOverlayWindow
+                timeout: ${SYSTEM_ALERT_WAIT_MS}
+                optional: true
+          - runFlow: dismiss_icon_alert.yaml

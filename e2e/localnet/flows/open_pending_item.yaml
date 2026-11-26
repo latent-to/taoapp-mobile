@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          notVisible:
+              id: PendingItemTitle
+      commands:
+          - tapOn:
+                id: >-
+                    ${typeof CALL_HASH === 'undefined' || !CALL_HASH ? 'pending-.*-(op|ann):.*' : 'pending-.*-op:.*:' + CALL_HASH}
+                index: 0
+- extendedWaitUntil:
+      visible:
+          id: PendingItemTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

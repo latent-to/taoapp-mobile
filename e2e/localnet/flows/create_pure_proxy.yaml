@@ -1,0 +1,45 @@
+appId: ${APP_ID}
+---
+# With no name given, the active account creates it.
+- runFlow:
+      when:
+          true: ${CONTROLLER_PATTERN !== ''}
+      commands:
+          - tapOn:
+                id: operation-account
+          - tapOn:
+                id: 'account-sheet-row-.*'
+                text: ${CONTROLLER_PATTERN}
+          - extendedWaitUntil:
+                notVisible:
+                    id: account-sheet
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: operation-pure-label
+- inputText: ${LABEL}
+# The static account section label blurs the name field without opening another control.
+- tapOn: Created by
+- tapOn:
+      id: operation-review
+# One signer of its own has one way to sign; a multisig's names who signs.
+- runFlow:
+      when:
+          true: ${SIGNATORY_LABEL !== ''}
+      file: choose_step_route.yaml
+      env:
+          HOST: operation
+- extendedWaitUntil:
+      visible:
+          id: operation-sign
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow:
+      file: swipe_confirm.yaml
+      env:
+          SLIDER: operation-sign
+# INTENDED DIFFERENCE: operation returns automatically; chain attribution follows.
+- extendedWaitUntil:
+      notVisible:
+          id: AccountOperationTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow: toast_gone.yaml

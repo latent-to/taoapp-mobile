@@ -1,0 +1,38 @@
+appId: ${APP_ID}
+---
+- runFlow: open_route_chooser.yaml
+# The spoken path ends with its signer; a name earlier in the path is not that signer.
+- extendedWaitUntil:
+      visible:
+          id: ${HOST + '-route-choice-row-chain-[0-9]+'}
+          text: ${'^(' + SIGNATORY_LABEL + ', with its own key|(.+, )?through ' + SIGNATORY_LABEL + ', ((?!, through ).)*)[.].*'}
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: ${HOST + '-route-choice-row-chain-[0-9]+'}
+      text: ${'^(' + SIGNATORY_LABEL + ', with its own key|(.+, )?through ' + SIGNATORY_LABEL + ', ((?!, through ).)*)[.].*'}
+      enabled: true
+# iOS gives a row's state as its accessibility value, which Maestro reads as text, so one
+# selector cannot ask for the signer and the state at once. Who really signed is read from the
+# chain by nonce.
+- runFlow:
+      file: expect_checked.yaml
+      env:
+          ID: ${HOST + '-route-choice-row-chain-[0-9]+'}
+          IOS_TEXT: 'radio button, checked'
+# A test's pick is for this signature only: the default toggle, on where none is kept, goes
+# off, so no flow leaves a default behind for the next. On iOS its state reads "1".
+- runFlow:
+      file: set_checked.yaml
+      env:
+          ID: ${HOST + '-route-choice-default'}
+          # Its switch, not the row's centre: a (?) stands beside the label and opens its help.
+          TAP_ID: ${HOST + '-route-choice-default-control'}
+          CHECKED: 'false'
+          IOS_CHECKED: '1'
+          IOS_UNCHECKED: '0'
+          IF_SHOWN: 'true'
+# The pick is the draft's until the primary hands it to the host.
+- tapOn:
+      id: ${HOST + '-route-choice-use'}
+      enabled: true

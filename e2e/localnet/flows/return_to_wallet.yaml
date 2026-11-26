@@ -1,0 +1,30 @@
+# Back to the Wallet tab: Developers and Dev accounts are pushed over the tabs, so they are
+# left first, the page before the screen it opened from.
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          visible:
+              id: DevAccountsTitle
+      commands:
+          - tapOn: 'Back'
+          - extendedWaitUntil:
+                notVisible:
+                    id: DevAccountsTitle
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow:
+      when:
+          visible:
+              id: DeveloperTitle
+      commands:
+          - tapOn: 'Back'
+          - extendedWaitUntil:
+                notVisible:
+                    id: DeveloperTitle
+                timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: WalletTab
+- extendedWaitUntil:
+      visible:
+          id: account-header-row
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

@@ -1,0 +1,84 @@
+{
+    "source": "Finney, read with spec 486 metadata through `Vec<EventRecord>` and `toString()` per field, as `getBlockEvents` reads them (2026-10-28)",
+    "events": {
+        "proxy.ProxyExecuted": {
+            "height": 9384699,
+            "extrinsicIndex": 5,
+            "section": "proxy",
+            "method": "ProxyExecuted",
+            "data": ["Ok"]
+        },
+        "proxy.Announced": {
+            "height": 9384504,
+            "extrinsicIndex": 2,
+            "section": "proxy",
+            "method": "Announced",
+            "data": [
+                "5EJAqczgzCMvWcmXhKMZH4vMS5gPy8BjeuHjz5o5yN6RYzX2",
+                "5FsgWXY6rcjWPb6pMuAx6PbrsnApgURTBaJSzCtpqWpMXjNF",
+                "0x93c6c17d67da349401917576cf3af2edcb80656428c4305a49e6fb251ad2873a"
+            ]
+        },
+        "multisig.NewMultisig": {
+            "height": 9383473,
+            "extrinsicIndex": 24,
+            "section": "multisig",
+            "method": "NewMultisig",
+            "data": [
+                "5CEVnxUEe8hE76yLjUbcV6F3ZTYWc2x5u2rkagZKC1oFvqaj",
+                "5FLYvgSLABgFkgK3m1KQJNm1wEHUimp1xRxePsedRG6N2yQC",
+                "0xe1a3541b233366aa6b896a29fe1dd15c9b8fd8ed4fd79a06d21e458715e799e6"
+            ]
+        },
+        "multisig.MultisigExecuted": {
+            "height": 9383008,
+            "extrinsicIndex": 11,
+            "section": "multisig",
+            "method": "MultisigExecuted",
+            "data": [
+                "5EHvSJefgLrur6HJjmGsXB3VEy3AMY2wudfAsRDZTgpu4fNg",
+                "{\"height\":9382882,\"index\":17}",
+                "5FgV1ApXXk2jJRxtARCBUetqW6xtyKWqvtsG7JM7g2TzngDd",
+                "0xd28cec77c99dcba0cd187d8af66f5094e1e6df1cd3a221db917d5348d4ab63fb",
+                "Ok"
+            ]
+        },
+        "proxy.PureCreated": {
+            "height": 9381162,
+            "extrinsicIndex": 2,
+            "section": "proxy",
+            "method": "PureCreated",
+            "data": [
+                "5EJaTPLMuMKdA34hhLfYmWZ6euzoAhffNvim7kcz8V5trhzF",
+                "5DnaSSLK7hnSmyj6c2Zo7d3JFfLNXYKMhfzieqXuAvNw3rtW",
+                "Any",
+                "0"
+            ]
+        },
+        "multisig.MultisigCancelled": {
+            "height": 9376357,
+            "extrinsicIndex": 24,
+            "section": "multisig",
+            "method": "MultisigCancelled",
+            "data": [
+                "5FWAfCg6FehLBs7YaLLs7UN3h5H67QBo9jwSL6KRp4yGEjYS",
+                "{\"height\":9376334,\"index\":9}",
+                "5GDa2gCdvfsUpBFj57ZyGW2vBVhTy4oivpvNCxoL6GiKBHsC",
+                "0x2a2c15a767ce292187627f7c14b8493839cc8f65545781546e41f2ca2adae507"
+            ]
+        },
+        "multisig.MultisigApproval": {
+            "height": null,
+            "extrinsicIndex": 3,
+            "section": "multisig",
+            "method": "MultisigApproval",
+            "data": [
+                "5EHvSJefgLrur6HJjmGsXB3VEy3AMY2wudfAsRDZTgpu4fNg",
+                "{\"height\":9382882,\"index\":17}",
+                "5FgV1ApXXk2jJRxtARCBUetqW6xtyKWqvtsG7JM7g2TzngDd",
+                "0xd28cec77c99dcba0cd187d8af66f5094e1e6df1cd3a221db917d5348d4ab63fb"
+            ],
+            "note": "none in 150k recent Finney blocks: encoded from the spec 486 metadata's own MultisigApproval definition and read back the same way"
+        }
+    }
+}

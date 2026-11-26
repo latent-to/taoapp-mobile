@@ -1,0 +1,47 @@
+# Helper: on the Swap form, picks SN64 (Chutes on Finney) as what is bought, found by name.
+appId: ${APP_ID}
+---
+- tapOn:
+      id: swap-side-pill-dest
+- extendedWaitUntil:
+      visible:
+          id: swap-picker-search
+      timeout: 5000
+- tapOn:
+      id: swap-picker-search
+- extendedWaitUntil:
+      visible:
+          id: swap-picker-search-field
+      timeout: 5000
+# iOS focuses the revealed field itself; Android does not, and text typed with no focus
+# is dropped. A tap says where the typing goes on both, and the pause lets the keyboard
+# finish arriving so the first characters are not lost under its animation.
+- tapOn:
+      id: swap-picker-search-field
+- waitForAnimationToEnd:
+      timeout: 2000
+- inputText: 'Chutes'
+# The simulator's typing now and then drops a key ("Chutes" came out "Cutes"): the search is
+# checked against what was meant, and typed once more where it does not match.
+- runFlow:
+      when:
+          notVisible:
+              id: swap-picker-search-field
+              text: 'Chutes'
+      commands:
+          - eraseText: 20
+          - inputText: 'Chutes'
+- assertVisible:
+      id: swap-picker-search-field
+      text: 'Chutes'
+- extendedWaitUntil:
+      visible:
+          id: 'swap-picker-row-(low-liq-)?64'
+      timeout: 5000
+- tapOn:
+      id: 'swap-picker-row-(low-liq-)?64'
+- extendedWaitUntil:
+      visible:
+          id: swap-side-pill-dest
+          text: '.*Chutes.*'
+      timeout: 10000

@@ -1,0 +1,294 @@
+# Test: someone looks for a subnet by name, reads it, opens its alerts, keeps it on their watchlist and lets it go, then
+# chooses what the table shows at each level.
+#
+# Runs against Finney's backend, where SN64 is called Chutes.
+
+appId: ${APP_ID}
+---
+- clearState
+- launchApp
+- runFlow: ../helpers/app_ready.yaml
+
+- tapOn:
+      id: SubnetsTab
+- extendedWaitUntil:
+      visible:
+          id: subnet-row-1
+      timeout: 30000
+
+# Search by name: the list narrows to it.
+- tapOn:
+      id: search-input
+- inputText: 'Chutes'
+- extendedWaitUntil:
+      visible:
+          id: subnet-row-0
+          text: '.*Chutes.*'
+      timeout: 5000
+- assertNotVisible:
+      id: subnet-row-1
+- hideKeyboard
+
+# Its page, under its own number.
+- tapOn:
+      id: subnet-row-0
+- extendedWaitUntil:
+      visible:
+          id: SubnetDetailTitle
+      timeout: 10000
+- assertVisible: 'SN64.*'
+
+# The chart opens on a week, and the choice of window moves.
+- assertVisible:
+      id: time-range-1w
+      selected: true
+- tapOn:
+      id: time-range-6m
+- extendedWaitUntil:
+      visible:
+          id: time-range-6m
+          selected: true
+      timeout: 5000
+- assertVisible:
+      id: time-range-1w
+      selected: false
+
+# Under the chart the page has more to read: its holders, in a table of their own. The row of tabs is
+# brought to the middle, clear of the prompt pinned at the bottom.
+- scrollUntilVisible:
+      centerElement: true
+      element:
+          text: 'Holders'
+- tapOn: 'Holders'
+- extendedWaitUntil:
+      visible: '.*, Holder, .*'
+      timeout: 15000
+
+# Its alerts open over the page, and close with nothing set. Only the sheet's door is proved here.
+- tapOn:
+      id: notifications-button
+- extendedWaitUntil:
+      visible: 'Price Alerts'
+      timeout: 5000
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible: 'Price Alerts'
+      timeout: 5000
+
+# Nothing is on the watchlist of a clean phone. A star puts it there.
+- assertVisible:
+      id: watchlist-star-outline
+- tapOn:
+      id: watchlist-filter-button
+- extendedWaitUntil:
+      visible:
+          id: watchlist-star-filled
+      timeout: 5000
+- tapOn:
+      id: back-button
+- extendedWaitUntil:
+      notVisible:
+          id: SubnetDetailTitle
+      timeout: 10000
+
+# The search goes, and the whole list comes back.
+- tapOn:
+      id: clear-search-button
+- extendedWaitUntil:
+      visible:
+          id: subnet-row-1
+      timeout: 5000
+
+# Searching again and leaving for another tab: the page opens on its whole list, the search folded.
+- tapOn:
+      id: search-input
+- inputText: 'Chutes'
+- extendedWaitUntil:
+      notVisible:
+          id: subnet-row-1
+      timeout: 5000
+- hideKeyboard
+- tapOn:
+      id: MetricsTab
+- extendedWaitUntil:
+      notVisible:
+          id: subnet-row-0
+      timeout: 5000
+- tapOn:
+      id: SubnetsTab
+- extendedWaitUntil:
+      visible:
+          id: subnet-row-1
+      timeout: 5000
+- assertVisible:
+      id: search-input
+
+# The watchlist alone: exactly the one subnet starred.
+- tapOn:
+      id: display-watchlist-filter-button
+- extendedWaitUntil:
+      notVisible:
+          id: subnet-row-1
+      timeout: 5000
+- assertVisible:
+      id: subnet-row-0
+      text: '.*Chutes.*'
+
+# Its star taken away, the watchlist holds nothing.
+- tapOn:
+      id: subnet-row-0
+- extendedWaitUntil:
+      visible:
+          id: watchlist-star-filled
+      timeout: 10000
+- tapOn:
+      id: watchlist-filter-button
+- extendedWaitUntil:
+      visible:
+          id: watchlist-star-outline
+      timeout: 5000
+- tapOn:
+      id: back-button
+- extendedWaitUntil:
+      notVisible:
+          id: SubnetDetailTitle
+      timeout: 10000
+- assertNotVisible:
+      id: subnet-row-0
+
+# The whole list again.
+- tapOn:
+      id: display-watchlist-filter-button
+- extendedWaitUntil:
+      visible:
+          id: subnet-row-1
+      timeout: 5000
+
+# Simple controls: the sheet offers one column of choice, not the whole set.
+- tapOn:
+      id: subnet-settings-button
+- extendedWaitUntil:
+      visible: 'Name, Price and one column of your choice.'
+      timeout: 5000
+- assertNotVisible:
+      id: columns-all-button
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible: 'Name, Price and one column of your choice.'
+      timeout: 5000
+
+# Advanced controls live in Settings, and turn the list into the table.
+- tapOn:
+      id: MoreTab
+- extendedWaitUntil:
+      visible:
+          id: settings-door
+      timeout: 10000
+- tapOn:
+      id: settings-door
+- extendedWaitUntil:
+      visible:
+          id: SettingsTitle
+      timeout: 10000
+- scrollUntilVisible:
+      centerElement: true
+      element:
+          id: advanced-controls-door
+- tapOn:
+      id: advanced-controls-door
+- extendedWaitUntil:
+      visible:
+          id: advanced-controls-toggle
+      timeout: 5000
+- tapOn:
+      id: advanced-controls-toggle
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: advanced-controls-toggle
+      timeout: 5000
+- tapOn:
+      id: SubnetsTab
+- extendedWaitUntil:
+      visible:
+          id: 'subnet-detailed-row-.*'
+      timeout: 15000
+- assertNotVisible:
+      id: subnet-row-0
+
+# The table's sheet offers the whole set; all of it is one tap, then the tap is spent.
+- assertVisible: 'Sort by Name.*'
+- tapOn:
+      id: subnet-settings-button
+- extendedWaitUntil:
+      visible:
+          id: columns-all-button
+      timeout: 5000
+- assertNotVisible: 'Name, Price and one column of your choice.'
+- assertVisible:
+      id: columns-all-button
+      enabled: true
+- tapOn:
+      id: columns-all-button
+- extendedWaitUntil:
+      visible:
+          id: columns-all-button
+          enabled: false
+      timeout: 5000
+
+# A column switched off leaves the table, and comes back.
+- tapOn:
+      id: column-item-subnet_name
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible:
+          id: sheet-close
+      timeout: 5000
+- assertNotVisible: 'Sort by Name.*'
+- tapOn:
+      id: subnet-settings-button
+- extendedWaitUntil:
+      visible:
+          id: column-item-subnet_name
+      timeout: 5000
+- tapOn:
+      id: column-item-subnet_name
+- tapOn:
+      id: sheet-close
+- extendedWaitUntil:
+      notVisible:
+          id: sheet-close
+      timeout: 5000
+- assertVisible: 'Sort by Name.*'
+
+# Simple again: the list returns.
+- tapOn:
+      id: MoreTab
+- extendedWaitUntil:
+      visible:
+          id: SettingsTitle
+      timeout: 10000
+- tapOn:
+      id: advanced-controls-door
+- extendedWaitUntil:
+      visible:
+          id: advanced-controls-toggle
+      timeout: 5000
+- tapOn:
+      id: advanced-controls-toggle
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: advanced-controls-toggle
+      timeout: 5000
+- tapOn:
+      id: SubnetsTab
+- extendedWaitUntil:
+      visible:
+          id: subnet-row-0
+      timeout: 15000
+- assertNotVisible:
+      id: 'subnet-detailed-row-.*'

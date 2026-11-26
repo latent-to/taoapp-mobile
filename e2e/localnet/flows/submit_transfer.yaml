@@ -1,0 +1,16 @@
+appId: ${APP_ID}
+---
+- runFlow:
+      file: swipe_confirm.yaml
+      env:
+          SLIDER: send-confirm-slider
+# INTENDED DIFFERENCE: Send closes instead of showing a submitted receipt.
+- extendedWaitUntil:
+      notVisible:
+          id: send-confirm-slider
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      notVisible:
+          id: SendTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow: toast_gone.yaml

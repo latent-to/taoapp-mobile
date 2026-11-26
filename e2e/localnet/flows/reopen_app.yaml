@@ -1,0 +1,50 @@
+# Restart only: keep the wallet. The spec reconnects the session-only custom endpoint.
+appId: ${APP_ID}
+---
+- stopApp
+- launchApp:
+      clearState: false
+      arguments:
+          EXDevMenuIsOnboardingFinished: true
+- openLink: ${DEV_CLIENT_URL}
+# iOS asks before a link switches apps; Android opens the app's own link without asking.
+- runFlow:
+      when:
+          platform: iOS
+      commands:
+          - tapOn:
+                text: 'Open'
+                optional: true
+# The dev client's own onboarding sheet can open over the app once the bundle has loaded,
+# whatever the launch argument says, and leaves its developer menu open behind it. Either
+# hides the app from the accessibility tree until it is dismissed, so both are looked for on
+# every round of the wait.
+- repeat:
+      while:
+          notVisible:
+              id: 'welcome-continue|MetricsTab|app-lock-key-1'
+      times: ${Math.ceil(APP_LOAD_TIMEOUT_MS / 3000)}
+      commands:
+          - runFlow:
+                when:
+                    visible: 'This is the developer menu.*'
+                commands:
+                    - tapOn:
+                          text: 'Continue'
+                          below: 'This is the developer menu.*'
+          - runFlow:
+                when:
+                    visible: 'Runtime version:.*'
+                commands:
+                    - tapOn:
+                          id: 'xmark'
+          - extendedWaitUntil:
+                visible:
+                    id: 'welcome-continue|MetricsTab|app-lock-key-1'
+                timeout: 3000
+                optional: true
+- assertVisible:
+      id: 'welcome-continue|MetricsTab|app-lock-key-1'
+- runFlow: icon_alert.yaml
+- runFlow: unlock_app.yaml
+- runFlow: ../../helpers/app_ready.yaml

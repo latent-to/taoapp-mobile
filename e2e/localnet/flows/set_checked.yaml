@@ -1,0 +1,71 @@
+# Brings the switch ID to CHECKED ('true' or 'false') by tapping TAP_ID, and waits until it reads
+# so; with IF_SHOWN set, a switch that is not drawn is left alone and nothing is waited for. The
+# state is read as expect_checked.yaml says: iOS speaks it as text (IOS_CHECKED, IOS_UNCHECKED:
+# what this switch says either way), Android sets `checked`.
+appId: ${APP_ID}
+---
+- runFlow:
+      when:
+          platform: iOS
+      commands:
+          - runFlow:
+                when:
+                    visible:
+                        id: ${ID}
+                        text: "${CHECKED === 'true' ? IOS_UNCHECKED : IOS_CHECKED}"
+                commands:
+                    - tapOn:
+                          id: ${TAP_ID}
+          - runFlow:
+                when:
+                    true: ${typeof IF_SHOWN === 'undefined'}
+                commands:
+                    - extendedWaitUntil:
+                          visible:
+                              id: ${ID}
+                              text: "${CHECKED === 'true' ? IOS_CHECKED : IOS_UNCHECKED}"
+                          timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow:
+      when:
+          platform: Android
+          true: ${CHECKED === 'true'}
+      commands:
+          - runFlow:
+                when:
+                    visible:
+                        id: ${ID}
+                        checked: false
+                commands:
+                    - tapOn:
+                          id: ${TAP_ID}
+          - runFlow:
+                when:
+                    true: ${typeof IF_SHOWN === 'undefined'}
+                commands:
+                    - extendedWaitUntil:
+                          visible:
+                              id: ${ID}
+                              checked: true
+                          timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow:
+      when:
+          platform: Android
+          true: ${CHECKED !== 'true'}
+      commands:
+          - runFlow:
+                when:
+                    visible:
+                        id: ${ID}
+                        checked: true
+                commands:
+                    - tapOn:
+                          id: ${TAP_ID}
+          - runFlow:
+                when:
+                    true: ${typeof IF_SHOWN === 'undefined'}
+                commands:
+                    - extendedWaitUntil:
+                          visible:
+                              id: ${ID}
+                              checked: false
+                          timeout: ${UI_SETTLE_TIMEOUT_MS}

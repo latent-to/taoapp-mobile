@@ -1,0 +1,93 @@
+title = "TAOApp Mobile secret scanning"
+
+[extend]
+useDefault = true
+
+# Preserve default detectors. Each exception below is a reviewed public chain
+# identifier, UI/storage field name, or storage-type comment at a specific path.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Public chain account identifier used by tests"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY$''']
+paths = ['''(^|/)src/components/__tests__/wallet\-history\-rows\.test\.ts$''']
+
+[[rules.allowlists]]
+description = "Public chain account identifier used by tests"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY$''']
+paths = ['''(^|/)src/hooks/__tests__/hand\-over\-block\-hook\.test\.ts$''']
+
+[[rules.allowlists]]
+description = "Public chain account identifier used by tests"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^5DAAnrj7VHTznn2AWBemMuyBwZWs6FNFjdyVXUeYum3PTXFy$''']
+paths = ['''(^|/)src/hooks/__tests__/signing\-route\-reach\.test\.ts$''']
+
+[[rules.allowlists]]
+description = "Public chain account identifier used by tests"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^0x44966882fa674dce62ce21923a21deded6a6173bfc8aad154d53c4ef8b27f826$''']
+paths = ['''(^|/)src/lib/__tests__/proxy\-relations\.test\.ts$''']
+
+[[rules.allowlists]]
+description = "Public chain account identifier used by tests"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY$''']
+paths = ['''(^|/)src/lib/__tests__/basket\-buy\.test\.ts$''']
+
+[[rules.allowlists]]
+description = "Public chain account identifier used by tests"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^5HbpcfjdTWLHjy1br331FzYzPkrM3w27K2fts8rT2zEd7vud$''']
+paths = ['''(^|/)src/lib/__tests__/root\-claim\.test\.ts$''']
+
+[[rules.allowlists]]
+description = "Public chain account identifier used by tests"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^56a9aee6291bd03ab6d36d4d13e2bebae7cd403518066c72fba1b417d6ddd748$''']
+paths = ['''(^|/)src/lib/__tests__/root\-claim\.test\.ts$''']
+
+[[rules.allowlists]]
+description = "Storage key or UI column identifier, not a credential"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^notifications_asked_v1$''']
+paths = ['''(^|/)src/lib/notification\-permission\.ts$''']
+
+[[rules.allowlists]]
+description = "Storage key or UI column identifier, not a credential"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^wallet_position_sort_v1$''']
+paths = ['''(^|/)src/lib/wallet/position\-sort\-preference\.ts$''']
+
+[[rules.allowlists]]
+description = "Storage key or UI column identifier, not a credential"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^wallet_swipe_hint_seen_v1$''']
+paths = ['''(^|/)src/lib/wallet/swipe\-hint\.ts$''']
+
+[[rules.allowlists]]
+description = "Public chain account identifier used by tests"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^5GrwvaEF5zXb26Fz9rcQpDWS57CtERHpNehXCPcNoHGKutQY$''']
+paths = ['''(^|/)src/screens/__tests__/pure\-add\-existing\-proof\.test\.ts$''']
+
+[[rules.allowlists]]
+description = "Storage key or UI column identifier, not a credential"
+condition = "AND"
+regexTarget = "secret"
+regexes = ['''^buy_volume_tao_1d$''']
+paths = ['''(^|/)src/screens/SubnetsScreen/columns\.ts$''']

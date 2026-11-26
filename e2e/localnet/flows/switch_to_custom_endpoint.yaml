@@ -1,0 +1,47 @@
+# Developers → Network → Custom: the endpoint typed in, confirmed in its sheet, and the app
+# connected to it — the button then offers to reconnect, which it does only on a node of
+# one's own, and the status reads Connected.
+appId: ${APP_ID}
+---
+- runFlow: open_developer.yaml
+- tapOn:
+      id: developer-network-custom
+- extendedWaitUntil:
+      visible:
+          id: custom-rpc-endpoint-input
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: custom-rpc-endpoint-input
+- eraseText
+- inputText: ${ENDPOINT}
+# Return submits the field, which may open the confirmation by itself.
+- pressKey: Enter
+- runFlow:
+      when:
+          notVisible:
+              id: developer-network-confirm
+      commands:
+          - tapOn:
+                id: custom-rpc-connect
+- extendedWaitUntil:
+      visible:
+          id: developer-network-confirm
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- tapOn:
+      id: developer-network-confirm
+- extendedWaitUntil:
+      notVisible:
+          id: developer-network-confirm
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+# A network switch starts the app over on its first tab, so Developers is opened again.
+- runFlow: open_developer.yaml
+- extendedWaitUntil:
+      visible:
+          id: custom-rpc-connect
+          text: 'Reconnect'
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      visible:
+          id: developer-network-status
+          text: '.*\. Connected.*'
+      timeout: ${UI_SETTLE_TIMEOUT_MS}

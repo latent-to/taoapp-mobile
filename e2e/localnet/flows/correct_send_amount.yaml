@@ -1,0 +1,24 @@
+appId: ${APP_ID}
+---
+# ERASE keys back to where the two amounts part, then TYPED: the keys a person would press.
+- evalScript: ${output.erased = 0}
+- repeat:
+      while:
+          true: ${output.erased < Number(ERASE)}
+      commands:
+          - tapOn:
+                id: send-key-backspace
+          - evalScript: ${output.erased = output.erased + 1}
+- runFlow:
+      file: type_amount.yaml
+      env:
+          KEYPAD: send
+          AMOUNT: ${TYPED}
+- extendedWaitUntil:
+      visible:
+          id: send-confirm-slider
+          enabled: true
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- assertVisible:
+      id: send-amount
+      text: ${AMOUNT_PATTERN}

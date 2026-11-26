@@ -1,0 +1,14 @@
+# Helper: the app is closed and opened again, after Welcome has been passed. app_ready asks the
+# screen about Welcome, and a false answer costs seconds; here the answer is known.
+appId: ${APP_ID}
+---
+# launchApp stops the app first.
+- launchApp
+- extendedWaitUntil:
+      visible:
+          id: MetricsTab
+      timeout: 30000
+- extendedWaitUntil:
+      notVisible:
+          id: launch-reveal
+      timeout: 30000

@@ -1,0 +1,15 @@
+appId: ${APP_ID}
+---
+# INTENDED DIFFERENCE: use the phone's 5% cap; keep all chain checks.
+- tapOn:
+      id: swap-slippage-slider-detent-5
+- assertVisible:
+      id: swap-slippage-percent
+      text: '.*(?<![0-9.])5%$'
+# An announced route carries a swap only at its price limit with no partial fill: off by default.
+- runFlow:
+      file: expect_checked.yaml
+      env:
+          ID: swap-allow-partial-toggle
+          CHECKED: 'false'
+          IOS_TEXT: '.*\b(unchecked|[Oo]ff|0)\b.*'

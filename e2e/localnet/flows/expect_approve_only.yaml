@@ -1,0 +1,8 @@
+# The call is not known here: its signature can be given, the call cannot run.
+appId: ${APP_ID}
+---
+- assertVisible:
+      id: pending-action-approve(-.*)?
+      index: 0
+- assertNotVisible:
+      id: pending-action-execute(-.*)?

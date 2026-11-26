@@ -1,0 +1,15 @@
+# An account's page opened through Manage accounts stands over that list.
+appId: ${APP_ID}
+---
+- waitForAnimationToEnd:
+      timeout: 2000
+- tapOn: Back
+- extendedWaitUntil:
+      notVisible:
+          id: AccountDetailsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- extendedWaitUntil:
+      visible:
+          id: AccountsTitle
+      timeout: ${UI_SETTLE_TIMEOUT_MS}
+- runFlow: leave_manage_accounts.yaml

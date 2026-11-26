@@ -1,0 +1,40 @@
+# Helper: the app is up, whatever it opened on — run straight after every launchApp.
+# A check made the instant the app launches races its first screen: the Welcome
+# screen's button may not be drawn yet, and a flow that looked too early walks on
+# without it. So the flow waits, explicitly, until either the Welcome screen or the
+# tab bar is on screen; passes Welcome if that is where it opened (a fresh install or
+# clearState does; a later launch does not); and ends on the tabs, standing still.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+      visible:
+          id: 'welcome-continue|MetricsTab'
+      timeout: 30000
+# The launch reveal plays over whichever opened; the screen under it is still settling until
+# it is gone.
+- extendedWaitUntil:
+      notVisible:
+          id: launch-reveal
+      timeout: 30000
+- runFlow:
+      when:
+          visible:
+              id: welcome-continue
+      commands:
+          - tapOn:
+                id: welcome-continue
+          # The tabs slide in over Welcome, and Welcome leaves only once they have
+          # arrived: until then a tab read off the screen is still moving, and a tap
+          # aimed at it lands on its neighbour.
+          - extendedWaitUntil:
+                notVisible:
+                    id: welcome-continue
+                timeout: 30000
+- extendedWaitUntil:
+      visible:
+          id: MetricsTab
+      timeout: 30000
+# Visible is not still: the tabs may be ending their slide, and a tap read off a bar that
+# still moves lands on a neighbouring tab. The helper ends once the screen stands still.
+- waitForAnimationToEnd:
+      timeout: 3000
